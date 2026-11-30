@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-28",
+  "match_count": 4,
+  "matches": [
+    {
+      "match_id": "dYHto0jC",
+      "tournament": "TEAMS - MIX: World Cup (World)",
+      "home_player": "Australia",
+      "away_player": "USA",
+      "score_home": "7",
+      "score_away": "8",
+      "time": "2026-11-29 03:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "australia",
+      "away_slug": "usa",
+      "sets": []
+    },
+    {
+      "match_id": "l8EYnMLa",
+      "tournament": "TEAMS - MIX: World Cup (World)",
+      "home_player": "China",
+      "away_player": "Brazil",
+      "score_home": "8",
+      "score_away": "1",
+      "time": "2026-11-29 03:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "china",
+      "away_slug": "brazil",
+      "sets": []
+    },
+    {
+      "match_id": "SKvESizo",
+      "tournament": "TEAMS - MIX: World Cup (World)",
+      "home_player": "Egypt",
+      "away_player": "Poland",
+      "score_home": "1",
+      "score_away": "8",
+      "time": "2026-11-29 03:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "egypt",
+      "away_slug": "poland",
+      "sets": []
+    },
+    {
+      "match_id": "KStajeSi",
+      "tournament": "TEAMS - MIX: World Cup (World)",
+      "home_player": "Germany",
+      "away_player": "Slovakia",
+      "score_home": "8",
+      "score_away": "0",
+      "time": "2026-11-29 03:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "germany",
+      "away_slug": "slovakia",
+      "sets": []
+    }
+  ]
+}
