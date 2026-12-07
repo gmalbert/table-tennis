@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-06",
+  "match_count": 4,
+  "matches": [
+    {
+      "match_id": "S23S5ix8",
+      "tournament": "TEAMS - MIX: World Cup (World) - 5th-8th places",
+      "home_player": "France",
+      "away_player": "Russia",
+      "score_home": "7",
+      "score_away": "8",
+      "time": "2026-12-06 03:30:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "france",
+      "away_slug": "russia",
+      "sets": []
+    },
+    {
+      "match_id": "Kx0K7D7e",
+      "tournament": "TEAMS - MIX: World Cup (World) - 5th-8th places",
+      "home_player": "Chinese Taipei",
+      "away_player": "Hong Kong",
+      "score_home": "8",
+      "score_away": "5",
+      "time": "2026-12-06 10:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "chinese-taipei",
+      "away_slug": "hong-kong",
+      "sets": []
+    },
+    {
+      "match_id": "jq5ybnX0",
+      "tournament": "TEAMS - MIX: World Cup (World) - Play Offs",
+      "home_player": "Germany",
+      "away_player": "South Korea",
+      "score_home": "3",
+      "score_away": "8",
+      "time": "2026-12-06 05:30:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "germany",
+      "away_slug": "south-korea",
+      "sets": []
+    },
+    {
+      "match_id": "rJ1Ta82l",
+      "tournament": "TEAMS - MIX: World Cup (World) - Play Offs",
+      "home_player": "China",
+      "away_player": "Japan",
+      "score_home": "8",
+      "score_away": "1",
+      "time": "2026-12-06 12:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "china",
+      "away_slug": "japan",
+      "sets": []
+    }
+  ]
+}
