@@ -182,6 +182,21 @@ class OddsQuotaSyncTests(unittest.TestCase):
         self.sleep.assert_not_called()
         self.assert_quota_warning()
 
+    def test_empty_bookmaker_selection_preserves_archive(self) -> None:
+        with patch.dict(os.environ, {"ODDS_API_IO_BOOKMAKERS": ""}):
+            self.session.get.side_effect = [response(200, self.events), response(200, {"selected": []})]
+            odds_sync.main()
+        self.assertEqual(self.session.get.call_count, 2)
+        self.archive.assert_not_called()
+        self.assert_quota_warning()
+
+    def test_nested_bookmaker_selection(self) -> None:
+        self.assertEqual(odds_sync._selected_bookmakers({"data": {"selectedBookmakers": [{"name": "TestBook"}]}}), ["TestBook"])
+
+    def test_unrecognized_bookmaker_response_fails(self) -> None:
+        with self.assertRaisesRegex(ValueError, "Unexpected selected-bookmakers response"):
+            odds_sync._selected_bookmakers({"unexpected": []})
+
     def test_initial_429_exits_cleanly(self) -> None:
         self.session.get.return_value = response(429, {"error": "Hourly quota exhausted"})
         odds_sync.main()
