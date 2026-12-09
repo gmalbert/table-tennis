@@ -127,10 +127,10 @@ def _selected_bookmakers(payload: object) -> list[str]:
     if isinstance(payload, dict):
         for key in ("selectedBookmakers", "selected", "bookmakers", "data"):
             if key in payload:
-                payload = payload[key]
-                break
+                return _selected_bookmakers(payload[key])
+        raise ValueError("Unexpected selected-bookmakers response")
     if not isinstance(payload, list):
-        return []
+        raise ValueError("Unexpected selected-bookmakers response")
 
     names: list[str] = []
     for bookmaker in payload:
@@ -372,9 +372,14 @@ def main() -> None:
                 )
                 bookmakers = _selected_bookmakers(selected_payload)
             if not bookmakers:
-                raise RuntimeError(
-                    "No Odds-API.io bookmakers are selected; set ODDS_API_IO_BOOKMAKERS or select bookmakers for this API key"
+                message = (
+                    "No Odds-API.io bookmakers are selected; set ODDS_API_IO_BOOKMAKERS "
+                    "or select bookmakers for this API key. Odds archive unchanged."
                 )
+                print(f"Warning: {message}")
+                if os.getenv("GITHUB_ACTIONS") == "true":
+                    print(f"::warning::{message}")
+                return
 
             event_ids = [str(event.get("id")) for event in events if event.get("id") is not None][:EVENTS_PER_RUN]
             for start in range(0, len(event_ids), EVENT_BATCH_SIZE):
