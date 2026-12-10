@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-08",
+  "match_count": 1,
+  "matches": [
+    {
+      "match_id": "EeXVJY8t",
+      "tournament": "OTHERS - MIXED DOUBLES: WTT Finals (World)",
+      "home_player": "Lim J./Shin Y.",
+      "away_player": "Calderano H./Takahashi B.",
+      "score_home": "1",
+      "score_away": "3",
+      "time": "2026-12-09 04:10:00",
+      "home_ranking": "106",
+      "away_ranking": "39",
+      "home_slug": "lim-jonghoon",
+      "away_slug": "calderano-hugo",
+      "sets": [
+        {
+          "home": "9",
+          "away": "11"
+        },
+        {
+          "home": "10",
+          "away": "12"
+        },
+        {
+          "home": "11",
+          "away": "8"
+        },
+        {
+          "home": "9",
+          "away": "11"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "date": "2026-12-09",
+  "match_count": 8,
+  "matches": [
+    {
+      "match_id": "G4shkN3k",
+      "tournament": "OTHERS - MEN: WTT Finals (World)",
+      "home_player": "Lin S.",
+      "away_player": "Togami S.",
+      "score_home": "1",
+      "score_away": "4",
+      "time": "2026-12-09 05:00:00",
+      "home_ranking": "52",
+      "away_ranking": "100",
+      "home_slug": "lin-shidong",
+      "away_slug": "togami-shunsuke",
+      "sets": [
+        {
+          "home": "10",
+          "away": "12"
+        },
+        {
+          "home": "3",
+          "away": "11"
+        },
+        {
+          "home": "8",
+          "away": "11"
+        },
+        {
+          "home": "11",
+          "away": "8"
+        },
+        {
+          "home": "9",
+          "away": "11"
+        }
+      ]
+    },
+    {
+      "match_id": "4rk6bRt3",
+      "tournament": "OTHERS - MEN: WTT Finals (World)",
+      "home_player": "Lin Y.-J.",
+      "away_player": "Harimoto T.",
+      "score_home": "3",
+      "score_away": "4",
+      "time": "2026-12-09 12:05:00",
+      "home_ranking": "218",
+      "away_ranking": "100",
+      "home_slug": "lin-yun-ju",
+      "away_slug": "harimoto-tomokazu",
+      "sets": [
+        {
+          "home": "11",
+          "away": "8"
+        },
+        {
+          "home": "5",
+          "away": "11"
+        },
+        {
+          "home": "7",
+          "away": "11"
+        },
+        {
+          "home": "5",
+          "away": "11"
+        },
+        {
+          "home": "11",
+          "away": "5"
+        },
+        {
+          "home": "11",
+          "away": "8"
+        },
+        {
+          "home": "16",
+          "away": "18"
+        }
+      ]
+    },
+    {
+      "match_id": "lIu0m1Y1",
+      "tournament": "OTHERS - MEN: WTT Finals (World)",
+      "home_player": "Zhou Q.",
+      "away_player": "Calderano H.",
+      "score_home": "2",
+      "score_away": "4",
+      "time": "2026-12-10 04:40:00",
+      "home_ranking": "52",
+      "away_ranking": "39",
+      "home_slug": "zhou-qihao",
+      "away_slug": "calderano-hugo",
+      "sets": [
+        {
+          "home": "11",
+          "away": "9"
+        },
+        {
+          "home": "11",
+          "away": "7"
+        },
+        {
+          "home": "10",
+          "away": "12"
+        },
+        {
+          "home": "5",
+          "away": "11"
+        },
+        {
+          "home": "9",
+          "away": "11"
+        },
+        {
+          "home": "9",
+          "away": "11"
+        }
+      ]
+    },
+    {
+      "match_id": "bqwu0vI7",
+      "tournament": "OTHERS - WOMEN: WTT Finals (World)",
+      "home_player": "Sato H.",
+      "away_player": "Shi X.",
+      "score_home": "2",
+      "score_away": "4",
+      "time": "2026-12-09 05:40:00",
+      "home_ranking": "100",
+      "away_ranking": "52",
+      "home_slug": "sato-hitomi",
+      "away_slug": "shi-xunyao",
+      "sets": [
+        {
+          "home": "4",
+          "away": "11"
+        },
+        {
+          "home": "4",
+          "away": "11"
+        },
+        {
+          "home": "11",
+          "away": "8"
+        },
+        {
+          "home": "6",
+          "away": "11"
+        },
+        {
+          "home": "11",
+          "away": "6"
+        },
+        {
+          "home": "7",
+          "away": "11"
+        }
+      ]
+    },
+    {
+      "match_id": "2aICEwX0",
+      "tournament": "OTHERS - WOMEN: WTT Finals (World)",
+      "home_player": "Harimoto M.",
+      "away_player": "Odo S.",
+      "score_home": "4",
+      "score_away": "3",
+      "time": "2026-12-09 10:50:00",
+      "home_ranking": "100",
+      "away_ranking": "100",
+      "home_slug": "harimoto-miwa",
+      "away_slug": "odo-satsuki",
+      "sets": [
+        {
+          "home": "7",
+          "away": "11"
+        },
+        {
+          "home": "7",
+          "away": "11"
+        },
+        {
+          "home": "11",
+          "away": "8"
+        },
+        {
+          "home": "7",
+          "away": "11"
+        },
+        {
+          "home": "11",
+          "away": "5"
+        },
+        {
+          "home": "11",
+          "away": "9"
+        },
+        {
+          "home": "11",
+          "away": "4"
+        }
+      ]
+    },
+    {
+      "match_id": "EeXVJY8t",
+      "tournament": "OTHERS - MIXED DOUBLES: WTT Finals (World)",
+      "home_player": "Lim J./Shin Y.",
+      "away_player": "Calderano H./Takahashi B.",
+      "score_home": "1",
+      "score_away": "3",
+      "time": "2026-12-09 04:10:00",
+      "home_ranking": "106",
+      "away_ranking": "39",
+      "home_slug": "lim-jonghoon",
+      "away_slug": "calderano-hugo",
+      "sets": [
+        {
+          "home": "9",
+          "away": "11"
+        },
+        {
+          "home": "10",
+          "away": "12"
+        },
+        {
+          "home": "11",
+          "away": "8"
+        },
+        {
+          "home": "9",
+          "away": "11"
+        }
+      ]
+    },
+    {
+      "match_id": "n9VwICwg",
+      "tournament": "OTHERS - MIXED DOUBLES: WTT Finals (World)",
+      "home_player": "Qiu D./Winter S.",
+      "away_player": "Wang C./Sun Y.",
+      "score_home": "1",
+      "score_away": "3",
+      "time": "2026-12-09 10:10:00",
+      "home_ranking": "81",
+      "away_ranking": "52",
+      "home_slug": "qiu-dang",
+      "away_slug": "wang-chuqin",
+      "sets": [
+        {
+          "home": "11",
+          "away": "8"
+        },
+        {
+          "home": "3",
+          "away": "11"
+        },
+        {
+          "home": "5",
+          "away": "11"
+        },
+        {
+          "home": "3",
+          "away": "11"
+        }
+      ]
+    },
+    {
+      "match_id": "fZYoGj85",
+      "tournament": "OTHERS - MIXED DOUBLES: WTT Finals (World)",
+      "home_player": "Robles A./Xiao M.",
+      "away_player": "Lin Y.-J./Cheng I-C.",
+      "score_home": "1",
+      "score_away": "3",
+      "time": "2026-12-10 04:10:00",
+      "home_ranking": "176",
+      "away_ranking": "218",
+      "home_slug": "robles-alvaro",
+      "away_slug": "lin-yun-ju",
+      "sets": [
+        {
+          "home": "8",
+          "away": "11"
+        },
+        {
+          "home": "11",
+          "away": "6"
+        },
+        {
+          "home": "4",
+          "away": "11"
+        },
+        {
+          "home": "5",
+          "away": "11"
+        }
+      ]
+    }
+  ]
+}
