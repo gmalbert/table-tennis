@@ -7,6 +7,7 @@ and writes data_files/best_bets_today.json in the unified schema.
 from __future__ import annotations
 
 import json
+import math
 from datetime import datetime, date, timedelta, timezone
 from pathlib import Path
 
@@ -28,29 +29,39 @@ MIN_WIN_PCT = 0.65        # Only export picks where the model has ≥ 65% win pr
 LOOKAHEAD_DAYS = 2       # TT fixtures are dense; look at just today + tomorrow
 
 
-def _parse_win_pct(val: str | float | None) -> float:
-    """Convert '65%' or 0.65 to 0.65."""
+def _parse_win_pct(val: str | float | None) -> float | None:
+    """Convert '65%', 65, or 0.65 to a probability without inventing a default."""
     if val is None:
-        return 0.5
+        return None
+    raw = str(val).strip()
+    if not raw or raw in {"—", "-"}:
+        return None
+    is_percent = raw.endswith("%")
+    try:
+        parsed = float(raw.rstrip("%").strip().replace(",", ""))
+    except ValueError:
+        return None
+    if not math.isfinite(parsed):
+        return None
+    if is_percent or parsed > 1.0:
+        parsed /= 100.0
+    return parsed if 0.0 <= parsed <= 1.0 else None
 
 
 def _parse_edge(val: str | float | None) -> float | None:
-    if val is None or str(val).strip() in {"", "—"}:
+    if val is None:
         return None
+    raw = str(val).strip().replace("+", "")
+    if not raw or raw in {"—", "-"}:
+        return None
+    is_percent = raw.endswith("%")
     try:
-        parsed = float(str(val).strip().replace("%", "").replace("+", ""))
-        return parsed / 100.0 if abs(parsed) > 1.0 else parsed
+        parsed = float(raw.rstrip("%").strip().replace(",", ""))
     except ValueError:
         return None
-    if isinstance(val, (int, float)):
-        v = float(val)
-        return v / 100.0 if v > 1.0 else v
-    cleaned = str(val).strip().rstrip("%")
-    try:
-        v = float(cleaned)
-        return v / 100.0 if v > 1.0 else v
-    except ValueError:
-        return 0.5
+    if not math.isfinite(parsed):
+        return None
+    return parsed / 100.0 if is_percent or abs(parsed) > 1.0 else parsed
 
 
 def main() -> None:
@@ -90,7 +101,7 @@ def main() -> None:
                 continue
 
             win_pct = _parse_win_pct(rec.get("Win %"))
-            if win_pct < MIN_WIN_PCT:
+            if win_pct is None or win_pct < MIN_WIN_PCT:
                 continue
             # A betting edge requires an archived price; never substitute a
             # generic break-even assumption for a missing market snapshot.
