@@ -372,9 +372,18 @@ def main() -> None:
                 )
                 bookmakers = _selected_bookmakers(selected_payload)
             if not bookmakers:
-                raise RuntimeError(
-                    "No Odds-API.io bookmakers are selected; set ODDS_API_IO_BOOKMAKERS or select bookmakers for this API key"
+                message = (
+                    "Odds sync skipped: no Odds-API.io bookmakers are selected. "
+                    "Set ODDS_API_IO_BOOKMAKERS or select bookmakers for this API key."
                 )
+                if os.getenv("GITHUB_ACTIONS") == "true":
+                    print(f"::warning::{message}")
+                else:
+                    print(f"Warning: {message}")
+                if github_output := os.getenv("GITHUB_OUTPUT"):
+                    with open(github_output, "a", encoding="utf-8") as output:
+                        output.write("odds_skipped=true\n")
+                return
 
             event_ids = [str(event.get("id")) for event in events if event.get("id") is not None][:EVENTS_PER_RUN]
             for start in range(0, len(event_ids), EVENT_BATCH_SIZE):
