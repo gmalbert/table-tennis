@@ -1,16 +1,23 @@
-"""Archive timestamped table-tennis odds from Odds-API.io.
+"""Archive timestamped table-tennis odds. Odds-API.io is the default.
 
 Required environment: ODDS_API_IO_KEY. Optional settings:
 ODDS_API_IO_URL (API base URL; defaults to https://api.odds-api.io/v3) and
 ODDS_API_IO_BOOKMAKERS (comma-separated provider bookmaker names; defaults to
 the bookmakers selected for the API key).
+
+Set ODDS_SYNC_PROVIDER=moviodds with MOVIODDS_API_KEY to use Bet365 prices
+matched against processed/upcoming_enriched.json. For a read-only check, add
+--dry-run to report fixture and market coverage without writing the archive.
 """
 
 from __future__ import annotations
 
+import argparse
+from collections import Counter, defaultdict
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
+import json
 import os
 from pathlib import Path
 import sys
@@ -27,6 +34,11 @@ from models.frontier_model import canonical_event_key
 
 
 DEFAULT_API_URL = "https://api.odds-api.io/v3"
+MOVIODDS_URL = "https://moviodds.com/odds"
+MOVIODDS_MATCH_GROUP = "920000"
+MOVIODDS_LEAGUES = ("Setka Cup", "Czech Liga Pro", "TT Elite Series", "TT Cup")
+UPCOMING_PATH = ROOT / "processed" / "upcoming_enriched.json"
+FIXTURE_TIME_TOLERANCE = timedelta(minutes=5)
 EVENT_BATCH_SIZE = 10
 MAX_ODDS_BATCHES_PER_RUN = 95
 EVENTS_PER_RUN = EVENT_BATCH_SIZE * MAX_ODDS_BATCHES_PER_RUN
@@ -191,6 +203,7 @@ def _append_row(
     decimal_odds: float | None,
     american_odds: float | None,
     raw: object,
+    source: str = "odds-api.io",
 ) -> None:
     if not selection or (decimal_odds is None and american_odds is None):
         return
@@ -206,7 +219,7 @@ def _append_row(
             "line": _as_float(line),
             "american_odds": american_odds,
             "decimal_odds": decimal_odds,
-            "source": "odds-api.io",
+            "source": source,
             "raw": raw,
         }
     )
@@ -319,7 +332,213 @@ def normalize(payload: object, observed_at: str) -> list[dict[str, object]]:
     return rows
 
 
-def main() -> None:
+
+def _moviodds_board(session: requests.Session, key: str) -> list[dict[str, Any]]:
+    try:
+        response = session.get(
+            MOVIODDS_URL,
+            params={"sport": "table_tennis", "groups": MOVIODDS_MATCH_GROUP},
+            headers={"X-API-Key": key},
+            timeout=30,
+            allow_redirects=False,
+        )
+    except requests.RequestException:
+        raise RuntimeError("MoviOdds request failed after a network error") from None
+    if response.status_code != 200:
+        raise RuntimeError(f"MoviOdds request failed with HTTP {response.status_code}")
+    try:
+        payload = response.json()
+    except ValueError:
+        raise RuntimeError("MoviOdds returned invalid JSON") from None
+    if not isinstance(payload, dict) or not isinstance(payload.get("matches"), list):
+        raise RuntimeError("MoviOdds returned an unexpected matches response")
+    if payload.get("warming"):
+        raise RuntimeError("MoviOdds is warming up; try again shortly")
+    return [match for match in payload["matches"] if isinstance(match, dict)]
+
+
+def _fixture_time(value: object) -> datetime | None:
+    if not isinstance(value, str) or len(value) < 16:
+        return None
+    try:
+        result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return result if result.tzinfo else result.replace(tzinfo=timezone.utc)
+
+
+def _name(value: object) -> str:
+    # The same case and whitespace normalization as the archive event key.
+    return " ".join(value.casefold().split()) if isinstance(value, str) else ""
+
+
+def _league(value: object) -> str:
+    league = _name(value)
+    # Flashscore can wrap league names as CATEGORY: League (Country).
+    league = league.rsplit(": ", 1)[-1]
+    for country in ("czech republic", "czechia", "poland", "ukraine", "world"):
+        league = league.removesuffix(f" ({country})")
+    return league
+
+
+def _fixture_identity(league: object, home: object, away: object) -> tuple[str, str, str]:
+    first, second = sorted((_name(home), _name(away)))
+    return _league(league), first, second
+
+
+def _moviodds_quotes(
+    match: dict[str, Any], names: dict[str, str], now: str, event_key: str
+) -> list[dict[str, object]]:
+    """Read complete two-way prices from the pre-match full-match grid."""
+    group_status = match.get("group_status")
+    status = group_status.get(MOVIODDS_MATCH_GROUP) if isinstance(group_status, dict) else None
+    if isinstance(status, dict) and status.get("stale"):
+        return []
+    quotes = match.get("quotes")
+    if not isinstance(quotes, list):
+        return []
+
+    markets = {"To Win": "match_winner", "Line": "match_game_handicap", "Total": "match_total_points"}
+    pairs: dict[tuple[str, str, float | None], list[tuple[str, float | None, float, dict]]] = defaultdict(list)
+    for quote in quotes:
+        if not isinstance(quote, dict) or str(quote.get("group_id")) != MOVIODDS_MATCH_GROUP:
+            continue
+        if quote.get("suspended") or str(quote.get("fixture_id")) != str(match["id"]):
+            continue
+        market = markets.get(str(quote.get("line")))
+        price = _as_float(quote.get("odds_dec"))
+        if not market or price is None or price <= 1 or isinstance(quote.get("odds_dec"), bool):
+            continue
+        side = _name(quote.get("side"))
+        line = _as_float(quote.get("handicap"))
+        if market == "match_total_points":
+            if side not in {"over", "under"} or line is None or line <= 0:
+                continue
+            selection = side
+        else:
+            if side not in names or (market == "match_game_handicap" and line is None):
+                continue
+            selection = names[side]
+            if market == "match_winner":
+                line = None
+        pair_line = abs(line) if market == "match_game_handicap" else line
+        pairs[market, str(quote.get("market_id") or ""), pair_line].append((selection, line, price, quote))
+
+    rows: list[dict[str, object]] = []
+    for (market, _, _), quotes in pairs.items():
+        expected = {"over", "under"} if market == "match_total_points" else set(names.values())
+        if len(quotes) != 2 or {quote[0] for quote in quotes} != expected:
+            continue
+        if market == "match_game_handicap" and quotes[0][1] != -quotes[1][1]:
+            continue
+        for selection, line, price, raw in quotes:
+            _append_row(
+                rows, event_key, now, "Bet365", market, selection, line, price,
+                _american_odds(price), raw, source="moviodds",
+            )
+    # Multiple provider markets with the same normalized selection are ambiguous.
+    counts = Counter(row["snapshot_id"] for row in rows)
+    return [row for row in rows if counts[row["snapshot_id"]] == 1]
+
+
+def normalize_moviodds(
+    matches: list[dict[str, Any]], fixtures: list[dict[str, Any]], observed_at: str
+) -> tuple[list[dict[str, object]], dict[str, Counter]]:
+    """Join the Bet365 board to unique archive fixtures and count available markets."""
+    observed = _fixture_time(observed_at)
+    if observed is None:
+        raise ValueError("MoviOdds requires a valid observation timestamp")
+    coverage = {_league(league): Counter() for league in MOVIODDS_LEAGUES}
+    fixture_index: dict[tuple[str, str, str], list[tuple[datetime, dict[str, Any]]]] = defaultdict(list)
+    event_key_counts = Counter(row.get("Event Key") for row in fixtures)
+    for fixture in fixtures:
+        identity = _fixture_identity(fixture.get("Tournament"), fixture.get("Home"), fixture.get("Away"))
+        start = _fixture_time(f"{fixture.get('Date')}T{fixture.get('Time')}")
+        if identity[0] in coverage and identity[1] and identity[1] != identity[2] and start and start > observed:
+            fixture_index[identity].append((start, fixture))
+
+    candidates = []
+    fixture_claims: Counter = Counter()
+    for match in matches:
+        identity = _fixture_identity(match.get("league"), match.get("home"), match.get("away"))
+        start = _fixture_time(match.get("kickoff_utc"))
+        if (
+            identity[0] not in coverage
+            or match.get("in_play") is not False
+            or not start
+            or start <= observed
+            or not match.get("id")
+            or not identity[1]
+            or identity[1] == identity[2]
+        ):
+            continue
+        names = {_name(match[side]): match[side] for side in ("home", "away")}
+        quotes = _moviodds_quotes(match, names, observed_at, str(match["id"]))
+        stats = coverage[identity[0]]
+        stats["fixtures"] += 1
+        stats.update({str(row["market"]) for row in quotes})
+
+        eligible = [
+            fixture for fixture_start, fixture in fixture_index[identity]
+            if abs(start - fixture_start) <= FIXTURE_TIME_TOLERANCE
+        ]
+        # Even a source fixture with several candidates makes each of them ambiguous.
+        fixture_claims.update(fixture.get("Event Key") for fixture in eligible)
+        candidates.append((stats, match, eligible))
+
+    rows: list[dict[str, object]] = []
+    for stats, match, eligible in candidates:
+        if not eligible:
+            stats["unmatched"] += 1
+            continue
+        fixture = eligible[0]
+        event_key = fixture.get("Event Key")
+        if (
+            len(eligible) != 1
+            or not event_key
+            or event_key_counts[event_key] != 1
+            or fixture_claims[event_key] != 1
+        ):
+            stats["ambiguous"] += 1
+            continue
+        stats["matched"] += 1
+        names = {_name(fixture[side]): fixture[side] for side in ("Home", "Away")}
+        rows.extend(_moviodds_quotes(match, names, observed_at, event_key))
+    return rows, coverage
+
+
+def _sync_moviodds(dry_run: bool) -> None:
+    key = os.getenv("MOVIODDS_API_KEY", "").strip()
+    if not key:
+        raise SystemExit("MOVIODDS_API_KEY is not configured")
+    fixtures = json.loads(UPCOMING_PATH.read_text(encoding="utf-8"))["fixtures"]
+    with requests.Session() as session:
+        matches = _moviodds_board(session, key)
+    rows, coverage = normalize_moviodds(matches, fixtures, datetime.now(timezone.utc).isoformat())
+    for league in MOVIODDS_LEAGUES:
+        stats = coverage[_league(league)]
+        print(
+            f"{league}: {stats['fixtures']} pre-match fixtures, {stats['match_winner']} with winner, "
+            f"{stats['match_game_handicap']} with game handicap, {stats['match_total_points']} with total points; "
+            f"{stats['matched']} matched, {stats['unmatched']} unmatched, {stats['ambiguous']} ambiguous"
+        )
+    if dry_run:
+        print(f"Dry run: {len(rows)} odds snapshots eligible for archive.")
+    elif rows:
+        print(f"Archived {append_odds(rows)} new MoviOdds odds snapshots")
+
+
+def main(dry_run: bool = False) -> None:
+    provider = os.getenv("ODDS_SYNC_PROVIDER", "odds-api.io").strip().casefold()
+    if provider == "moviodds":
+        _sync_moviodds(dry_run)
+        return
+    if provider != "odds-api.io":
+        raise SystemExit("ODDS_SYNC_PROVIDER must be odds-api.io or moviodds")
+    if dry_run:
+        raise SystemExit("--dry-run requires ODDS_SYNC_PROVIDER=moviodds")
+
+
     key = os.getenv("ODDS_API_IO_KEY", "").strip()
     if not key:
         raise SystemExit("ODDS_API_IO_KEY is not configured")
@@ -415,4 +634,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--dry-run", action="store_true", help="Report MoviOdds coverage without archiving")
+    main(dry_run=parser.parse_args().dry_run)

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime
 import json
 import os
 import unittest
@@ -242,6 +243,126 @@ class OddsQuotaSyncTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "HTTP 401"):
             odds_sync.main()
         self.archive.assert_not_called()
+
+
+class MoviOddsTests(unittest.TestCase):
+    observed_at = "2026-12-14T20:00:00Z"
+
+    def setUp(self) -> None:
+        self.fixture = {
+            "Event Key": "archive-event", "Tournament": "MEN: Czech Liga Pro (Czech Republic)",
+            "Home": "Petr Novák", "Away": "Jan Dvořák", "Date": "2026-12-14", "Time": "22:30",
+        }
+        self.match = {
+            "id": "fixture-42", "in_play": False, "league": "Czech Liga Pro",
+            "home": "jan Dvořák", "away": "Petr  Novák", "kickoff_utc": "2026-12-14T23:33:00+01:00",
+            "quotes": [
+                self.quote("To Win", "jan Dvořák", 1.8),
+                self.quote("To Win", "Petr  Novák", 2.2),
+                self.quote("Line", "jan Dvořák", 2.5, "-1.5"),
+                self.quote("Line", "Petr  Novák", 1.5, "+1.5"),
+                self.quote("Total", "Over", 1.91, "76.5"),
+                self.quote("Total", "Under", 1.91, "76.5"),
+                {**self.quote("Total", "Over", 1.9, "18.5"), "group_id": "920096"},
+                {**self.quote("Total", "Under", 1.9, "18.5"), "group_id": "920096"},
+            ],
+        }
+
+    def quote(self, slot, side, price, handicap=None):
+        market_id = {"To Win": "920000", "Line": "920008", "Total": "920014"}[slot]
+        return {
+            "fixture_id": "fixture-42", "group_id": "920000", "group_name": "To Win Match",
+            "market_id": market_id, "side": side, "line": slot, "odds_dec": price, "handicap": handicap,
+        }
+
+    def test_maps_reversed_players_and_full_match_markets_to_archive_units(self) -> None:
+        rows, coverage = odds_sync.normalize_moviodds([self.match], [self.fixture], self.observed_at)
+        self.assertEqual(len(rows), 6)
+        self.assertEqual({(r["event_key"], r["bookmaker"], r["source"]) for r in rows},
+                         {("archive-event", "Bet365", "moviodds")})
+        prices = {(r["market"], r["selection"], r["line"]): (r["decimal_odds"], r["american_odds"]) for r in rows}
+        self.assertEqual(prices["match_winner", "Jan Dvořák", None], (1.8, -125.0))
+        self.assertEqual(prices["match_winner", "Petr Novák", None], (2.2, 120.0))
+        self.assertEqual(prices["match_game_handicap", "Jan Dvořák", -1.5], (2.5, 150.0))
+        self.assertEqual(prices["match_game_handicap", "Petr Novák", 1.5], (1.5, -200.0))
+        self.assertEqual(prices["match_total_points", "over", 76.5], (1.91, -109.89))
+        self.assertEqual(prices["match_total_points", "under", 76.5], (1.91, -109.89))
+        self.assertEqual(coverage["czech liga pro"]["matched"], 1)
+
+    def test_skips_fixtures_without_a_league_player_and_time_match(self) -> None:
+        for field, value in (("Tournament", "TT Cup"), ("Tournament", "Czech Liga Pro (Women)"),
+                             ("Away", "Someone Else"), ("Time", "22:39")):
+            with self.subTest(field=field):
+                fixture = {**self.fixture, field: value}
+                rows, coverage = odds_sync.normalize_moviodds([self.match], [fixture], self.observed_at)
+                self.assertEqual(rows, [])
+                self.assertEqual(coverage["czech liga pro"]["unmatched"], 1)
+                self.assertEqual(coverage["czech liga pro"]["match_winner"], 1)
+
+    def test_skips_ambiguous_fixtures_in_either_feed_and_archive_key_collisions(self) -> None:
+        for matches, fixtures in (
+            ([self.match], [self.fixture, {**self.fixture, "Event Key": "neighbor", "Time": "22:37"}]),
+            ([self.match, {**self.match, "id": "another"}], [self.fixture]),
+            ([self.match], [self.fixture, {**self.fixture, "Tournament": "TT Cup"}]),
+        ):
+            with self.subTest(matches=len(matches), fixtures=len(fixtures)):
+                rows, coverage = odds_sync.normalize_moviodds(matches, fixtures, self.observed_at)
+                self.assertEqual(rows, [])
+                self.assertEqual(coverage["czech liga pro"]["ambiguous"], len(matches))
+
+    def test_skips_live_started_and_stale_markets(self) -> None:
+        for update in (
+            {"in_play": True},
+            {"kickoff_utc": self.observed_at},
+            {"group_status": {"920000": {"stale": True}}},
+        ):
+            with self.subTest(update=update):
+                rows, _ = odds_sync.normalize_moviodds([{**self.match, **update}], [self.fixture], self.observed_at)
+                self.assertEqual(rows, [])
+
+    def test_rejects_incomplete_suspended_invalid_and_misaligned_prices(self) -> None:
+        for update in (
+            {"suspended": True}, {"odds_dec": 1}, {"odds_dec": "NaN"},
+            {"fixture_id": "wrong-fixture"}, {"handicap": "77.5"},
+        ):
+            with self.subTest(update=update):
+                quotes = [*self.match["quotes"]]
+                quotes[4] = {**quotes[4], **update}
+                match = {**self.match, "quotes": quotes}
+                rows, _ = odds_sync.normalize_moviodds([match], [self.fixture], self.observed_at)
+                self.assertEqual({row["market"] for row in rows}, {"match_winner", "match_game_handicap"})
+
+    @patch.dict(os.environ, {"ODDS_SYNC_PROVIDER": "moviodds", "MOVIODDS_API_KEY": "secret-test-key",
+                             "ODDS_API_IO_KEY": "", "ODDS_API_IO_BOOKMAKERS": "FanDuel,Stake"})
+    @patch.object(odds_sync, "append_odds")
+    @patch.object(odds_sync.requests, "Session")
+    def test_opt_in_uses_header_and_dry_run_does_not_archive(self, session_factory, archive) -> None:
+        session = session_factory.return_value.__enter__.return_value
+        session.get.return_value = response(200, {"matches": [self.match]})
+        with (
+            patch.object(odds_sync, "datetime", wraps=odds_sync.datetime) as clock,
+            patch("pathlib.Path.read_text", return_value=json.dumps({"fixtures": [self.fixture]})),
+            patch("builtins.print") as output,
+        ):
+            clock.now.return_value = datetime.fromisoformat(self.observed_at)
+            odds_sync.main(dry_run=True)
+            archive.assert_not_called()
+            output.assert_any_call("Dry run: 6 odds snapshots eligible for archive.")
+            session.get.assert_called_once_with(
+                "https://moviodds.com/odds", params={"sport": "table_tennis", "groups": "920000"},
+                headers={"X-API-Key": "secret-test-key"}, timeout=30, allow_redirects=False,
+            )
+            odds_sync.main()
+            self.assertEqual({row["bookmaker"] for row in archive.call_args.args[0]}, {"Bet365"})
+
+    def test_request_errors_do_not_expose_credentials_or_response_body(self) -> None:
+        session = Mock(spec=requests.Session)
+        session.get.return_value = response(401, {"error": "secret-test-key"})
+        with self.assertRaisesRegex(RuntimeError, "^MoviOdds request failed with HTTP 401$"):
+            odds_sync._moviodds_board(session, "secret-test-key")
+        session.get.side_effect = requests.ConnectionError("secret-test-key")
+        with self.assertRaisesRegex(RuntimeError, "^MoviOdds request failed after a network error$"):
+            odds_sync._moviodds_board(session, "secret-test-key")
 
 
 if __name__ == "__main__":
