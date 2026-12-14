@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import os
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, mock_open, patch
 
 import requests
 
@@ -196,6 +196,26 @@ class OddsQuotaSyncTests(unittest.TestCase):
         self.assertEqual(self.session.get.call_count, 2)
         self.archive.assert_called_once_with([])
         self.assert_quota_warning()
+
+    def test_empty_bookmaker_selection_skips_odds_and_reports_to_actions(self) -> None:
+        for setting, payload, request_count in (("", [], 2), (" , ", None, 1)):
+            with self.subTest(setting=setting), patch.dict(
+                os.environ, {"ODDS_API_IO_BOOKMAKERS": setting, "GITHUB_OUTPUT": "output.txt"}
+            ), patch("builtins.open", mock_open()) as output:
+                self.session.get.reset_mock()
+                results = [response(200, self.events)]
+                if payload is not None:
+                    results.append(response(200, payload))
+                self.session.get.side_effect = results
+                odds_sync.main()
+                self.assertEqual(self.session.get.call_count, request_count)
+                self.archive.assert_not_called()
+                self.output.assert_any_call(
+                    "::warning::Odds sync skipped: no Odds-API.io bookmakers are selected. "
+                    "Set ODDS_API_IO_BOOKMAKERS or select bookmakers for this API key."
+                )
+                output.assert_called_once_with("output.txt", "a", encoding="utf-8")
+                output.return_value.write.assert_called_once_with("odds_skipped=true\n")
 
     def test_zero_remaining_header_archives_without_another_request(self) -> None:
         odds_response = response(200, self.odds)
