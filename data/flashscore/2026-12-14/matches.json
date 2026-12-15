@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-14",
+  "match_count": 6,
+  "matches": [
+    {
+      "match_id": "hIE5BAnl",
+      "tournament": "OTHERS - MEN: WTT Finals (World)",
+      "home_player": "Calderano H.",
+      "away_player": "Wang C.",
+      "score_home": "4",
+      "score_away": "3",
+      "time": "2026-12-13 05:15:00",
+      "home_ranking": "39",
+      "away_ranking": "52",
+      "home_slug": "calderano-hugo",
+      "away_slug": "wang-chuqin",
+      "sets": [
+        {
+          "home": "11",
+          "away": "2"
+        },
+        {
+          "home": "13",
+          "away": "11"
+        },
+        {
+          "home": "10",
+          "away": "12"
+        },
+        {
+          "home": "11",
+          "away": "9"
+        },
+        {
+          "home": "9",
+          "away": "11"
+        },
+        {
+          "home": "8",
+          "away": "11"
+        },
+        {
+          "home": "11",
+          "away": "9"
+        }
+      ]
+    },
+    {
+      "match_id": "bsvNrP67",
+      "tournament": "OTHERS - MEN: WTT Finals (World)",
+      "home_player": "Moregard T.",
+      "away_player": "Togami S.",
+      "score_home": "1",
+      "score_away": "4",
+      "time": "2026-12-13 06:40:00",
+      "home_ranking": "181",
+      "away_ranking": "100",
+      "home_slug": "moregard-truls",
+      "away_slug": "togami-shunsuke",
+      "sets": [
+        {
+          "home": "4",
+          "away": "11"
+        },
+        {
+          "home": "9",
+          "away": "11"
+        },
+        {
+          "home": "5",
+          "away": "11"
+        },
+        {
+          "home": "11",
+          "away": "7"
+        },
+        {
+          "home": "8",
+          "away": "11"
+        }
+      ]
+    },
+    {
+      "match_id": "zZBm20fM",
+      "tournament": "OTHERS - MEN: WTT Finals (World)",
+      "home_player": "Calderano H.",
+      "away_player": "Togami S.",
+      "score_home": "4",
+      "score_away": "3",
+      "time": "2026-12-13 13:45:00",
+      "home_ranking": "39",
+      "away_ranking": "100",
+      "home_slug": "calderano-hugo",
+      "away_slug": "togami-shunsuke",
+      "sets": [
+        {
+          "home": "9",
+          "away": "11"
+        },
+        {
+          "home": "11",
+          "away": "8"
+        },
+        {
+          "home": "7",
+          "away": "11"
+        },
+        {
+          "home": "11",
+          "away": "9"
+        },
+        {
+          "home": "11",
+          "away": "5"
+        },
+        {
+          "home": "9",
+          "away": "11"
+        },
+        {
+          "home": "11",
+          "away": "2"
+        }
+      ]
+    },
+    {
+      "match_id": "Iah6c3CU",
+      "tournament": "OTHERS - WOMEN: WTT Finals (World)",
+      "home_player": "Kuai M.",
+      "away_player": "Sun Y.",
+      "score_home": "1",
+      "score_away": "4",
+      "time": "2026-12-13 03:10:00",
+      "home_ranking": "52",
+      "away_ranking": "52",
+      "home_slug": "kuai-man",
+      "away_slug": "sun-yingsha",
+      "sets": [
+        {
+          "home": "12",
+          "away": "10"
+        },
+        {
+          "home": "9",
+          "away": "11"
+        },
+        {
+          "home": "6",
+          "away": "11"
+        },
+        {
+          "home": "7",
+          "away": "11"
+        },
+        {
+          "home": "4",
+          "away": "11"
+        }
+      ]
+    },
+    {
+      "match_id": "hKRQtrKM",
+      "tournament": "OTHERS - WOMEN: WTT Finals (World)",
+      "home_player": "Wang Yidi",
+      "away_player": "Harimoto M.",
+      "score_home": "4",
+      "score_away": "1",
+      "time": "2026-12-13 04:10:00",
+      "home_ranking": "52",
+      "away_ranking": "100",
+      "home_slug": "wang-yidi",
+      "away_slug": "harimoto-miwa",
+      "sets": [
+        {
+          "home": "11",
+          "away": "8"
+        },
+        {
+          "home": "11",
+          "away": "9"
+        },
+        {
+          "home": "9",
+          "away": "11"
+        },
+        {
+          "home": "11",
+          "away": "9"
+        },
+        {
+          "home": "13",
+          "away": "11"
+        }
+      ]
+    },
+    {
+      "match_id": "KOnwiFUN",
+      "tournament": "OTHERS - WOMEN: WTT Finals (World)",
+      "home_player": "Wang Yidi",
+      "away_player": "Sun Y.",
+      "score_home": "3",
+      "score_away": "4",
+      "time": "2026-12-13 12:10:00",
+      "home_ranking": "52",
+      "away_ranking": "52",
+      "home_slug": "wang-yidi",
+      "away_slug": "sun-yingsha",
+      "sets": [
+        {
+          "home": "10",
+          "away": "12"
+        },
+        {
+          "home": "6",
+          "away": "11"
+        },
+        {
+          "home": "11",
+          "away": "7"
+        },
+        {
+          "home": "6",
+          "away": "11"
+        },
+        {
+          "home": "13",
+          "away": "11"
+        },
+        {
+          "home": "11",
+          "away": "6"
+        },
+        {
+          "home": "9",
+          "away": "11"
+        }
+      ]
+    }
+  ]
+}
