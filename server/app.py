@@ -9,6 +9,7 @@ Run from the repository root::
 from __future__ import annotations
 
 import logging
+import os
 from pathlib import Path
 
 # Silence bare-mode streamlit cache warnings before the app modules import db.
@@ -30,9 +31,16 @@ DIST = ROOT / "web" / "dist"
 
 app = FastAPI(title="Pong Odds API", version="1.0.0")
 
+# Comma-separated list, e.g. CORS_ORIGINS="https://my-app.pages.dev,https://tt.example.com".
+# Defaults to the local Vite dev server for same-machine development.
+_cors_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()] or [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=_cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )

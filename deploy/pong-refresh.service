@@ -1,0 +1,9 @@
+[Unit]
+Description=Nightly data refresh for the Pong Odds API host (git pull + tt.db release)
+
+[Service]
+Type=oneshot
+User=pong
+WorkingDirectory=/opt/table-tennis
+ExecStart=/opt/table-tennis/.venv/bin/python deploy/refresh.py
+NoNewPrivileges=true

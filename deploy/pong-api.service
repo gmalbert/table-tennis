@@ -1,0 +1,25 @@
+[Unit]
+Description=Pong Odds API (FastAPI backend for the React SPA)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=pong
+WorkingDirectory=/opt/table-tennis
+# Comma-separated browser origins allowed to call this API (set by
+# deploy/oracle-setup.sh; empty falls back to the local Vite dev server).
+Environment=CORS_ORIGINS=
+Environment=PYTHONUNBUFFERED=1
+# Single worker on purpose: the tt.db download status object lives in this
+# process's memory, and one uvicorn worker already serves concurrency via
+# its thread pool.
+ExecStart=/opt/table-tennis/.venv/bin/python -m uvicorn server.app:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

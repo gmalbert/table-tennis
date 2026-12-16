@@ -106,3 +106,9 @@ The React port keeps the same 13 surfaces, navigation order, icons, Streamlit li
 The requirement-by-requirement audit is in [`docs/IMPLEMENTATION_MATRIX.md`](docs/IMPLEMENTATION_MATRIX.md).
 
 [Back to top](#top)
+
+## Deployment
+
+Production hosting is split: the React SPA on **Cloudflare Pages** (static) and the FastAPI API on an **Oracle Cloud Always Free** VM (`tt.db` is ~1.4 GB and the model/prediction endpoints need a Python backend, so a static-only deployment is not possible). Build the SPA with `VITE_API_BASE` pointing at the API origin; the API accepts browser origins via the `CORS_ORIGINS` environment variable. Step-by-step provisioning (systemd units, nightly data-refresh timer, Caddy TLS, one-shot setup script) lives in [`deploy/README.md`](deploy/README.md).
+
+[Back to top](#top)
