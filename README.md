@@ -5,7 +5,7 @@
 
 # Pong Odds — Table Tennis Forecasting & Betting Research
 
-Pong Odds is a Streamlit application for auditable table-tennis forecasts, historical analysis, rankings, tournament paths, and evidence-gated paper betting research. The historical SQLite database contains match and set results; upcoming views read a nightly precomputed JSON file so the UI never rebuilds the model during a page request.
+Pong Odds is a table-tennis forecasting and betting-research application for auditable forecasts, historical analysis, rankings, tournament paths, and evidence-gated paper betting research. The UI is a React single-page app (`web/`) served by a FastAPI backend (`server/`) that reuses the shared Python model and data modules; a Streamlit implementation (`predictions.py` + `pages/`) remains available as the reference build. The historical SQLite database contains match and set results; upcoming views read a nightly precomputed JSON file so the UI never rebuilds the model during a page request.
 
 The product deliberately separates a probability from a betting recommendation. Match-winner tracking remains paper-only until there are at least 1,000 distinct frozen fixtures, 500 distinct settled, priced paper bets, positive selected-side closing-line value on at least 500 fixtures, and robust results after low-integrity competitions are excluded. Props and parlays are disabled; live probabilities require a measured point-level feed; staking remains flat-paper only.
 
@@ -49,19 +49,40 @@ The separate `processed/frontier_audit.db` is append-only for odds, forecasts, s
 ## Data sources and automation
 
 - SofaScore and Flashscore collectors provide recent results, fixtures, set scores, rankings when exposed by the feed, and broad domestic/international league coverage.
+- `scripts/moviodds_results.py` fetches finished Setka Cup / Czech Liga Pro / TT Cup / TT Elite results from the MoviOdds API (the only source covering them since the SofaScore block) into `data/moviodds/` for the processor; `scripts/moviodds_fixtures.py` ingests the same board's upcoming fixtures into precompute. Both need `MOVIODDS_API_KEY`.
 - `scripts/ittf_rankings.py` normalizes official ranking snapshots from a configurable ITTF endpoint and archives weekly history.
 - `scripts/odds_sync.py` archives multi-book `odds-api.io` prices every two hours when `ODDS_API_IO_KEY` is configured.
 - `scripts/import_frontier_feed.py` imports normalized licensed/Apify OddsPortal or BetExplorer price exports and future point-level feeds without embedding third-party credentials.
 - `scripts/tt_precompute.py` creates `processed/upcoming_enriched.json` and freezes eligible future forecasts.
-- `scripts/settle_predictions.py` settles frozen paper forecasts after result refresh.
+- `scripts/settle_predictions.py` settles frozen paper forecasts after result refresh; MoviOdds fixtures (results carry finish times, not kickoffs) settle by unique participant-name + date match.
 - `scripts/notify_picks.py` sends an evidence-labeled event preview or paper pick when Discord/email webhook secrets are configured.
 - `.github/workflows/frontier-data.yml` runs odds and weekly ranking sync; the existing nightly and database workflows refresh fixtures, results, forecasts, and release artifacts.
 
-Required secrets are never printed: `ODDS_API_IO_KEY`, `DISCORD_WEBHOOK_URL`, and `EMAIL_WEBHOOK_URL`. Optional endpoint variables are `ODDS_API_IO_URL` and `ITTF_RANKINGS_URL`.
+Required secrets are never printed: `ODDS_API_IO_KEY`, `MOVIODDS_API_KEY`, `DISCORD_WEBHOOK_URL`, and `EMAIL_WEBHOOK_URL`. Optional endpoint variables are `ODDS_API_IO_URL` and `ITTF_RANKINGS_URL`.
 
 [Back to top](#top)
 
 ## Local development
+
+React app (primary):
+
+```powershell
+pip install -r server/requirements.txt
+python -m uvicorn server.app:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal, for frontend development with hot reload:
+
+```powershell
+cd web
+npm install
+npm run dev        # http://localhost:5173, proxies /api to :8000
+npm run build      # production build into web/dist
+```
+
+After `npm run build`, FastAPI serves the built SPA from `web/dist` (with SPA fallback) on port 8000.
+
+Streamlit reference build:
 
 ```powershell
 pip install -r requirements.txt
@@ -79,6 +100,8 @@ python -m py_compile predictions.py db.py footer.py frontier_data.py models/*.py
 ```
 
 The Streamlit entry point alone calls `st.set_page_config`; every page filename is ASCII and navigation icons are declared through `st.Page`. The logo appears in the main Home content only and in the sidebar on other pages.
+
+The React port keeps the same 13 surfaces, navigation order, icons, Streamlit light-theme styling, and Plotly chart appearance: `server/` exposes one JSON route per page (charts are generated server-side with the same Plotly theme), and `web/src/` contains the SPA — `components/` provides Streamlit-equivalent widgets (searchable selectbox, tabs, expander, dataframe, alerts, metrics, progress, JSON view) and `pages/` mirrors `pages/*.py` one-to-one. The Betting Oracle footer appears on the same pages as the Streamlit build (every page except Recent Matches, Upcoming Matches, and Backtesting).
 
 The requirement-by-requirement audit is in [`docs/IMPLEMENTATION_MATRIX.md`](docs/IMPLEMENTATION_MATRIX.md).
 

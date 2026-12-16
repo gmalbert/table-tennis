@@ -63,6 +63,11 @@ jobs:
             --end "$FLASH_END" \
             --no-detail
 
+      - name: Fetch MoviOdds results
+        env:
+          MOVIODDS_API_KEY: ${{ secrets.MOVIODDS_API_KEY }}
+        run: python scripts/moviodds_results.py --days 90
+
       - name: Build processed database
         run: |
           python scripts/tt_processor.py --resume

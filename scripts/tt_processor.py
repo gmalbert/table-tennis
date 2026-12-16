@@ -1,8 +1,9 @@
 """
 Table Tennis Data Post-Processor
 ==================================
-Reads the raw JSON files produced by tt_scraper.py and outputs:
-  - matches.csv        : one row per match (both sources combined)
+Reads the raw JSON files produced by tt_scraper.py and scripts/moviodds_results.py
+and outputs:
+  - matches.csv        : one row per match (all sources combined)
   - sets.csv           : one row per set played
   - players.csv        : unique player roster with IDs
 
@@ -295,6 +296,133 @@ def process_flashscore(data_dir: Path, out_dir: Path, checkpoint: set, checkpoin
     return total_matches, total_sets
 
 
+# ─── MoviOdds flattening ──────────────────────────────────────────────────────
+
+def _moviodds_period_scores(result: dict) -> list[tuple[int, int]]:
+    """Parse per-set 'home-away' scores; prefer structured periods, fall back to final_score."""
+    scores: list[tuple[int, int]] = []
+    for period in (result.get("periods") or [])[:7]:
+        parts = str(period.get("score", "")).split("-")
+        if len(parts) != 2:
+            continue
+        try:
+            scores.append((int(parts[0].strip()), int(parts[1].strip())))
+        except ValueError:
+            continue
+    if not scores and result.get("final_score"):
+        for chunk in str(result["final_score"]).split(",")[:7]:
+            parts = chunk.split("-")
+            if len(parts) != 2:
+                continue
+            try:
+                scores.append((int(parts[0].strip()), int(parts[1].strip())))
+            except ValueError:
+                continue
+    return scores
+
+
+def flatten_moviodds_result(result: dict, date_str: str) -> dict:
+    scores = _moviodds_period_scores(result)
+    home_won = sum(1 for h, a in scores if h > a)
+    away_won = sum(1 for h, a in scores if a > h)
+    row = {
+        "source": "moviodds",
+        "event_id": str(result.get("fixture_id", "")),
+        "date": date_str,
+        # MoviOdds results carry finish times only; settlement reconciles by
+        # participant names + date, so no kickoff is fabricated here.
+        "start_time_utc": "",
+        "tournament_name": result.get("league", ""),
+        "tournament_id": "",
+        "round": "",
+        "round_name": "",
+        "status_code": "",
+        "status_description": "finished",
+        "home_id": "",
+        "home_name": result.get("home", ""),
+        "home_slug": result.get("home_slug", ""),
+        "away_id": "",
+        "away_name": result.get("away", ""),
+        "away_slug": result.get("away_slug", ""),
+        "home_sets_won": home_won if scores else "",
+        "away_sets_won": away_won if scores else "",
+        "winner": ("home" if home_won > away_won else "away" if away_won > home_won else "") if scores else "",
+    }
+    for i, (h, a) in enumerate(scores, start=1):
+        row[f"home_set{i}"] = h
+        row[f"away_set{i}"] = a
+    for i in range(len(scores) + 1, 8):
+        row[f"home_set{i}"] = ""
+        row[f"away_set{i}"] = ""
+    return row
+
+
+def flatten_moviodds_sets(result: dict) -> list[dict]:
+    rows = []
+    for i, (h, a) in enumerate(_moviodds_period_scores(result), start=1):
+        rows.append({
+            "source": "moviodds",
+            "event_id": str(result.get("fixture_id", "")),
+            "home_name": result.get("home", ""),
+            "away_name": result.get("away", ""),
+            "set_number": i,
+            "home_points": h,
+            "away_points": a,
+            "set_winner": "home" if h > a else "away",
+        })
+    return rows
+
+
+def process_moviodds(data_dir: Path, out_dir: Path, checkpoint: set, checkpoint_file: Path):
+    total_matches = 0
+    total_sets = 0
+
+    mov_dir = data_dir / "moviodds"
+    if not mov_dir.exists():
+        print("  – No MoviOdds data found.")
+        return total_matches, total_sets
+
+    day_dirs = sorted(d for d in mov_dir.iterdir() if d.is_dir())
+    skipped = sum(1 for d in day_dirs if f"moviodds:{d.name}" in checkpoint)
+    if skipped:
+        print(f"  Resuming — skipping {skipped} already-processed days")
+
+    match_path = out_dir / "matches.csv"
+    set_path = out_dir / "sets.csv"
+
+    for day_dir in tqdm(day_dirs, desc="MoviOdds", unit="day"):
+        day_key = f"moviodds:{day_dir.name}"
+        if day_key in checkpoint:
+            continue
+
+        results_file = day_dir / "results.json"
+        if not results_file.exists():
+            _mark_checkpoint(checkpoint_file, day_key)
+            checkpoint.add(day_key)
+            continue
+
+        raw = json.loads(results_file.read_text(encoding="utf-8"))
+        date_str = raw.get("date", day_dir.name)
+
+        day_matches = []
+        day_sets = []
+        for result in raw.get("results", []):
+            row = flatten_moviodds_result(result, date_str)
+            day_matches.append(row)
+            day_sets.extend(flatten_moviodds_sets(result))
+
+        _append_csv(day_matches, match_path, MATCH_FIELDS)
+        _append_csv(day_sets, set_path, SET_FIELDS)
+        total_matches += len(day_matches)
+        total_sets += len(day_sets)
+
+        _mark_checkpoint(checkpoint_file, day_key)
+        checkpoint.add(day_key)
+
+    print(f"  MoviOdds: {total_matches} matches, {total_sets} sets")
+    return total_matches, total_sets
+
+
 # ─── CSV writer ───────────────────────────────────────────────────────────────
 
 MATCH_FIELDS = [
@@ -433,6 +561,9 @@ def main():
 
     print("\nProcessing Flashscore …")
     flash_matches, flash_sets = process_flashscore(data_dir, out_dir, checkpoint, checkpoint_file)
+
+    print("\nProcessing MoviOdds …")
+    mov_matches, mov_sets = process_moviodds(data_dir, out_dir, checkpoint, checkpoint_file)
 
     print("\nWriting players …")
     merged_players = {**existing_players, **sofa_players}

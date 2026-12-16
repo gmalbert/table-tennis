@@ -46,13 +46,17 @@ jobs:
           ODDS_API_IO_KEY: ${{ secrets.ODDS_API_IO_KEY }}
           ODDS_API_IO_URL: ${{ vars.ODDS_API_IO_URL }}
           ODDS_API_IO_BOOKMAKERS: ${{ vars.ODDS_API_IO_BOOKMAKERS }}
+          MOVIODDS_API_KEY: ${{ secrets.MOVIODDS_API_KEY }}
         run: |
-          if [ -n "$ODDS_API_IO_KEY" ]; then
+          if [ -n "$MOVIODDS_API_KEY" ]; then
+            ODDS_SYNC_PROVIDER=moviodds python scripts/odds_sync.py
+          elif [ -n "$ODDS_API_IO_KEY" ]; then
             python scripts/odds_sync.py
           else
-            echo "::warning::ODDS_API_IO_KEY not configured; odds sync remains gated."
+            echo "::warning::No odds provider configured (add the MOVIODDS_API_KEY or ODDS_API_IO_KEY repository secret); odds sync remains gated."
             echo "odds_skipped=true" >> "$GITHUB_OUTPUT"
           fi
+        continue-on-error: true
 
       - name: Sync weekly ITTF rankings
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 8 * * 1'
