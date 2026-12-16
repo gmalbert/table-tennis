@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import sqlite3
@@ -49,6 +49,64 @@ def result_keys(minimum_date: str) -> dict[str, tuple[str, str, int]]:
         conn.close()
 
 
+def moviodds_results_by_name(
+    minimum_date: str,
+) -> dict[tuple[str, str], list[tuple[str, str, str, int]]]:
+    """Name-keyed index over MoviOdds rows, which carry finish dates but no kickoff.
+
+    Frozen forecasts for these fixtures are keyed off the board kickoff time,
+    which the results feed does not repeat, so event keys cannot reconcile.
+    Settlement falls back to normalized participant names plus match date;
+    callers must require a unique same-day candidate before settling.
+    """
+    conn = sqlite3.connect(HISTORY_DB)
+    try:
+        rows = conn.execute(
+            "SELECT date,home_name,away_name,winner FROM matches "
+            "WHERE source='moviodds' AND status_description IN ('Ended','finished') "
+            "AND winner IN ('home','away') AND date>=?",
+            (minimum_date,),
+        )
+        index: dict[tuple[str, str], list[tuple[str, str, str, int]]] = {}
+        for day, home_name, away_name, winner in rows:
+            pair = tuple(sorted((_normalized_name(home_name), _normalized_name(away_name))))
+            index.setdefault(pair, []).append(
+                (str(day), str(home_name), str(away_name), int(winner == "home"))
+            )
+        return index
+    finally:
+        conn.close()
+
+
+def _name_date_match(
+    index: dict[tuple[str, str], list[tuple[str, str, str, int]]],
+    features: dict,
+    event_time: str,
+) -> tuple[str, str, int] | None:
+    """Settle by names + date only when exactly one finished match is possible.
+
+    The window spans the kickoff date ±1 day because late-evening fixtures
+    finish after UTC midnight; two candidates (same pair playing twice nearby)
+    is treated as unprovable and abstained.
+    """
+    home = _normalized_name(features.get("home"))
+    away = _normalized_name(features.get("away"))
+    if not home or not away:
+        return None
+    candidates = index.get(tuple(sorted((home, away))), [])
+    event_day = str(event_time)[:10]
+    try:
+        base = datetime.fromisoformat(event_day)
+    except ValueError:
+        return None
+    window = {(base + timedelta(days=delta)).date().isoformat() for delta in (-1, 0, 1)}
+    same_window = [row for row in candidates if row[0] in window]
+    if len(same_window) != 1:
+        return None
+    _day, result_home, result_away, result_home_won = same_window[0]
+    return result_home, result_away, result_home_won
+
+
 def main() -> None:
     initialize()
     conn = sqlite3.connect(DEFAULT_STORE_PATH)
@@ -64,12 +122,16 @@ def main() -> None:
             return
         minimum_date = min(str(row["event_time"])[:10] for row in open_predictions)
         results = result_keys(minimum_date)
+        name_index = moviodds_results_by_name(minimum_date)
         settlements = []
         for prediction in open_predictions:
-            if prediction["event_key"] not in results:
-                continue
-            result_home, result_away, result_home_won = results[prediction["event_key"]]
             features = json.loads(prediction["features_json"] or "{}")
+            matched = results.get(prediction["event_key"])
+            if matched is None and name_index:
+                matched = _name_date_match(name_index, features, str(prediction["event_time"]))
+            if matched is None:
+                continue
+            result_home, result_away, result_home_won = matched
             forecast_home = _normalized_name(features.get("home"))
             if forecast_home == _normalized_name(result_home):
                 actual_home = result_home_won

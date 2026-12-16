@@ -89,6 +89,9 @@ jobs:
             --end   "$SOFA_END"
 
       - name: Pre-compute enriched predictions
+        env:
+          PYTHONIOENCODING: "utf-8"
+          MOVIODDS_API_KEY: ${{ secrets.MOVIODDS_API_KEY }}
         run: |
           python scripts/audit_data_quality.py
           python scripts/settle_predictions.py

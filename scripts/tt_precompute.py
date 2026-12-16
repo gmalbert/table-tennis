@@ -230,28 +230,47 @@ def enrich(rows: list[dict]) -> list[dict]:
                 [*event_keys, odds_cutoff],
             ).fetchall() if event_keys else []
             odds_conn.close()
+            # Group snapshots per event/selection/bookmaker (snapshots arrive
+            # in observed_at order, so first/last bracket the movement).
+            per_book: dict[str, dict[str, dict[str, dict[str, object]]]] = {}
             for event_key, observed_at, bookmaker, market, selection, american, decimal in snapshots:
-                if "draftkings" not in str(bookmaker).casefold():
-                    continue
                 if str(market).casefold() not in {"match_winner", "h2h", "moneyline"}:
                     continue
-                selection_key = _norm_name(str(selection))
-                price = odds_by_event.setdefault(str(event_key), {}).setdefault(
-                    selection_key,
+                selections = per_book.setdefault(str(event_key), {}).setdefault(_norm_name(str(selection)), {})
+                entry = selections.setdefault(
+                    str(bookmaker),
                     {
-                        "bookmaker": bookmaker,
-                        "opening_american": american,
-                        "opening_decimal": decimal,
-                        "opening_at": observed_at,
+                        "first_at": observed_at,
+                        "first": (american, decimal),
+                        "last_at": observed_at,
+                        "last": (american, decimal),
+                        "count": 0,
                     },
                 )
-                price.update(
-                    {
-                        "current_american": american,
-                        "current_decimal": decimal,
-                        "current_at": observed_at,
+                entry["last_at"] = observed_at
+                entry["last"] = (american, decimal)
+                entry["count"] = int(entry["count"]) + 1
+            for event_key, selections in per_book.items():
+                for selection_key, bookmakers in selections.items():
+                    # Prefer DraftKings when present; otherwise use the
+                    # bookmaker the archive actually holds (Bet365 via
+                    # MoviOdds today) so prices are never silently absent.
+                    name = next((b for b in bookmakers if "draftkings" in b.casefold()), None)
+                    if name is None:
+                        name = max(
+                            bookmakers,
+                            key=lambda b: (int(bookmakers[b]["count"]), str(bookmakers[b]["last_at"])),
+                        )
+                    entry = bookmakers[name]
+                    odds_by_event.setdefault(event_key, {})[selection_key] = {
+                        "bookmaker": name,
+                        "opening_american": entry["first"][0],
+                        "opening_decimal": entry["first"][1],
+                        "opening_at": entry["first_at"],
+                        "current_american": entry["last"][0],
+                        "current_decimal": entry["last"][1],
+                        "current_at": entry["last_at"],
                     }
-                )
     except Exception:
         odds_by_event = {}
 
@@ -605,6 +624,11 @@ def _parse_args() -> argparse.Namespace:
         action="store_true",
         help="Use Flashscore fixtures only (skip SofaScore).",
     )
+    parser.add_argument(
+        "--skip-moviodds",
+        action="store_true",
+        help="Skip MoviOdds board fixtures (used only for Setka Cup/Liga Pro/TT Cup/TT Elite).",
+    )
     return parser.parse_args()
 
 
@@ -620,6 +644,49 @@ def main() -> None:
     fixtures = collect_fixtures(days_ahead=max(0, int(args.days_ahead)), flash_only=args.flash_only)
     source_mode = "flash-only" if args.flash_only else "sofascore+flashscore"
     print(f"  Source mode: {source_mode}")
+
+    if not args.skip_moviodds:
+        # SofaScore (the only source covering Setka Cup & friends) is blocked,
+        # so the MoviOdds board doubles as a fixture source for those leagues.
+        try:
+            from moviodds_fixtures import fetch_rows, load_api_key
+
+            api_key = load_api_key()
+            if not api_key:
+                print("  MoviOdds board: MOVIODDS_API_KEY not configured — skipping")
+            else:
+                moviodds_rows, stats = fetch_rows(api_key, days_ahead=max(0, int(args.days_ahead)))
+                existing = {
+                    (
+                        _norm_name(r.get("tournament", "")),
+                        _norm_name(r.get("home_player", "")),
+                        _norm_name(r.get("away_player", "")),
+                        r.get("_date", ""),
+                        str(r.get("time", ""))[:16],
+                    )
+                    for r in fixtures
+                }
+                added = [
+                    r
+                    for r in moviodds_rows
+                    if (
+                        _norm_name(r["tournament"]),
+                        _norm_name(r["home_player"]),
+                        _norm_name(r["away_player"]),
+                        r["_date"],
+                        r["time"][:16],
+                    )
+                    not in existing
+                ]
+                fixtures.extend(added)
+                print(
+                    f"  MoviOdds board: {len(added)} fixtures added of {len(moviodds_rows)} pre-match "
+                    f"(slugs: {stats['full']} full-name, {stats['initials']} initials, "
+                    f"{stats['ambiguous']} ambiguous, {stats['unmatched']} unmatched)"
+                )
+        except Exception as exc:  # never fail the nightly run over the board
+            print(f"  ⚠ MoviOdds board fixtures skipped: {exc}", file=sys.stderr)
+
     print(f"  Found {len(fixtures)} upcoming fixtures across {len({r['_date'] for r in fixtures})} days")
 
     if not fixtures:

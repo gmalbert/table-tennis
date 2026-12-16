@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-16T00:03:08+00:00",
+  "window_days": 180,
+  "summary": {
+    "matches": 51934,
+    "accuracy": 0.5576693495590557,
+    "brier": 0.24367850239519737,
+    "log_loss": 0.680008990070214,
+    "coverage": 0.36634959756614166,
+    "ece": 0.013010302161713172,
+    "method": "event-time replay; 365-day warm-up; forecast before settlement",
+    "evaluation_start": "2025-12-15",
+    "quarantined_rows_excluded": 0
+  },
+  "buckets": [
+    {
+      "bucket": "High",
+      "matches": 7151,
+      "accuracy": 0.6699762271,
+      "brier": 0.2167264149,
+      "log_loss": 0.6229925757,
+      "coverage": 0.9444832891
+    },
+    {
+      "bucket": "Medium",
+      "matches": 17209,
+      "accuracy": 0.572316811,
+      "brier": 0.2450899759,
+      "log_loss": 0.6833238055,
+      "coverage": 0.7131152304
+    },
+    {
+      "bucket": "Low",
+      "matches": 27574,
+      "accuracy": 0.5194023355,
+      "brier": 0.2497873125,
+      "log_loss": 0.6927267575,
+      "coverage": 0.0
+    }
+  ]
+}

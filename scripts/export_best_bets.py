@@ -65,6 +65,7 @@ def _parse_edge(val: str | float | None) -> float | None:
 
 
 def main() -> None:
+    records: list[dict] = []
     if not ENRICHED_PATH.exists():
         print(f"[tt export] {ENRICHED_PATH} not found — writing empty output")
         bets: list[dict] = []
@@ -151,6 +152,15 @@ def main() -> None:
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
     print(f"[tt export] Wrote {len(bets)} bets → {OUT_PATH}")
+    if records and not bets:
+        # An empty pick list while fixtures exist means a silent pipeline break
+        # (missing prices, stale odds columns, or confidence/edge filters), so
+        # surface it in CI instead of committing an empty file without comment.
+        print(
+            "::warning title=Sports Picks Grid export::"
+            f"0 picks exported from {len(records)} fixtures — check confidence labels, "
+            "odds columns, and edge thresholds before trusting the grid"
+        )
 
 
 if __name__ == "__main__":

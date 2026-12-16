@@ -16,6 +16,7 @@ __pycache__/
 # Build artifacts
 dist/
 build/
+node_modules/
 *.egg-info*
 *.pycs
 
@@ -31,9 +32,10 @@ build/
 # OS-specific
 .DS_
 
-# Raw scraped data — only precomputed output is kept in git
+# Raw scraped data - only precomputed output is kept in git
 data/sofascore/
 data/flashscore/
+data/moviodds/
 
 # Processed build artifacts — not needed by the app runtime
 processed/matches.csv

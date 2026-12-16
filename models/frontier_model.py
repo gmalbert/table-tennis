@@ -81,7 +81,7 @@ def tournament_context(name: str) -> dict[str, object]:
 
 
 def source_reliability(source: str, *, has_sets: bool = False, has_timestamp: bool = True) -> dict[str, object]:
-    base = {"ittf": 0.95, "sofascore": 0.82, "flashscore": 0.78, "odds-api.io": 0.88}.get(
+    base = {"ittf": 0.95, "sofascore": 0.82, "flashscore": 0.78, "odds-api.io": 0.88, "moviodds": 0.80}.get(
         str(source or "").casefold(), 0.55
     )
     score = base + (0.03 if has_sets else 0.0) - (0.12 if not has_timestamp else 0.0)
