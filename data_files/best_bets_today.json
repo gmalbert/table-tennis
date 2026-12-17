@@ -1,9 +1,106 @@
 {
   "meta": {
     "sport": "TableTennis",
-    "generated_at": "2026-12-16T15:52:01.984632+00:00",
+    "generated_at": "2026-12-17T11:29:51.796297+00:00",
     "model_version": "1.0.0",
     "season": "2026"
   },
-  "bets": []
+  "bets": [
+    {
+      "game_date": "2026-12-17",
+      "game": "Krystian Kolodziej vs Konrad Staszczyk",
+      "game_time": "11:50",
+      "bet_type": "moneyline",
+      "pick": "Krystian Kolodziej",
+      "confidence": 0.7,
+      "edge": 0.064,
+      "odds": "-175",
+      "tier": "Elite",
+      "notes": "TT Elite Series \u00b7 paper-only \u00b7 Value (>3%)"
+    },
+    {
+      "game_date": "2026-12-17",
+      "game": "Pavel Wawrosz vs Michael Sedlacek",
+      "game_time": "12:30",
+      "bet_type": "moneyline",
+      "pick": "Michael Sedlacek",
+      "confidence": 0.66,
+      "edge": 0.025,
+      "odds": "-175",
+      "tier": "Good",
+      "notes": "Czech Liga Pro \u00b7 paper-only \u00b7 \u2014"
+    },
+    {
+      "game_date": "2026-12-17",
+      "game": "Jakub Kwapis vs Krystian Kolodziej",
+      "game_time": "12:40",
+      "bet_type": "moneyline",
+      "pick": "Krystian Kolodziej",
+      "confidence": 0.76,
+      "edge": 0.065,
+      "odds": "-225",
+      "tier": "Elite",
+      "notes": "TT Elite Series \u00b7 paper-only \u00b7 Value (>3%)"
+    },
+    {
+      "game_date": "2026-12-17",
+      "game": "Marcin Jadczyk vs Konrad Staszczyk",
+      "game_time": "13:05",
+      "bet_type": "moneyline",
+      "pick": "Marcin Jadczyk",
+      "confidence": 0.75,
+      "edge": -0.003,
+      "odds": "-300",
+      "tier": "Standard",
+      "notes": "TT Elite Series \u00b7 paper-only \u00b7 \u2014"
+    },
+    {
+      "game_date": "2026-12-17",
+      "game": "Jakub Kwapis vs Marcin Jadczyk",
+      "game_time": "13:55",
+      "bet_type": "moneyline",
+      "pick": "Marcin Jadczyk",
+      "confidence": 0.8,
+      "edge": 0.064,
+      "odds": "-275",
+      "tier": "Elite",
+      "notes": "TT Elite Series \u00b7 paper-only \u00b7 Value (>3%)"
+    },
+    {
+      "game_date": "2026-12-17",
+      "game": "Krystian Kolodziej vs Jakub Kuzmicz",
+      "game_time": "15:10",
+      "bet_type": "moneyline",
+      "pick": "Krystian Kolodziej",
+      "confidence": 0.67,
+      "edge": 0.17,
+      "odds": "+100",
+      "tier": "Elite",
+      "notes": "TT Elite Series \u00b7 paper-only \u00b7 Upset/value alert (>15%)"
+    },
+    {
+      "game_date": "2026-12-17",
+      "game": "Ondrej Svacha vs Sebastian Kasnik",
+      "game_time": "23:00",
+      "bet_type": "moneyline",
+      "pick": "Ondrej Svacha",
+      "confidence": 0.65,
+      "edge": -0.103,
+      "odds": "-300",
+      "tier": "Standard",
+      "notes": "Czech Liga Pro \u00b7 paper-only \u00b7 \u2014"
+    },
+    {
+      "game_date": "2026-12-18",
+      "game": "Martin Sychra vs Ondrej Svacha",
+      "game_time": "02:00",
+      "bet_type": "moneyline",
+      "pick": "Ondrej Svacha",
+      "confidence": 0.66,
+      "edge": -0.154,
+      "odds": "-450",
+      "tier": "Standard",
+      "notes": "Czech Liga Pro \u00b7 paper-only \u00b7 \u2014"
+    }
+  ]
 }
