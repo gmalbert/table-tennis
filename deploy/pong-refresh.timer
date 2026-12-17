@@ -1,0 +1,12 @@
+[Unit]
+Description=Nightly data refresh timer (after the GitHub Actions nightly jobs)
+
+[Timer]
+# GitHub Actions timeline (UTC): db-refresh 04:30 → nightly-predictions
+# 05:00 → backtest 05:40 → frontier-data odds sync 06:17. Pull afterwards.
+OnCalendar=*-*-* 07:00:00 UTC
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

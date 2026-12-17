@@ -1,5 +1,7 @@
 /** Thin JSON API client for the FastAPI backend. */
 
+const apiBase = (import.meta.env.VITE_API_BASE ?? "").trim().replace(/\/+$/, "");
+
 export interface Table {
   columns: string[];
   rows: (string | number | boolean | null)[][];
@@ -26,11 +28,11 @@ async function handle<T>(res: Response): Promise<T> {
 }
 
 export function getJson<T = any>(path: string): Promise<T> {
-  return fetch(path).then((res) => handle<T>(res));
+  return fetch(`${apiBase}${path}`).then((res) => handle<T>(res));
 }
 
 export function postJson<T = any>(path: string, body: unknown): Promise<T> {
-  return fetch(path, {
+  return fetch(`${apiBase}${path}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),

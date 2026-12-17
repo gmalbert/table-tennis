@@ -32,6 +32,8 @@ def status() -> dict[str, Any]:
 
 def check_and_start() -> dict[str, Any]:
     """Return ``{"needs_update": bool}`` and kick off a download if needed."""
+    if os.environ.get("PONG_MANAGED_DB") == "1":
+        return {"needs_update": False, "status": status()}
     try:
         needs = db._db_needs_update()
     except Exception:

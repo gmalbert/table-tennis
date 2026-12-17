@@ -9,6 +9,7 @@ Run from the repository root::
 from __future__ import annotations
 
 import logging
+import os
 from pathlib import Path
 
 # Silence bare-mode streamlit cache warnings before the app modules import db.
@@ -29,10 +30,15 @@ ROOT = Path(__file__).parent.parent
 DIST = ROOT / "web" / "dist"
 
 app = FastAPI(title="Pong Odds API", version="1.0.0")
+allowed_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.environ.get("CORS_ORIGINS", "").split(",")
+    if origin.strip()
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=allowed_origins or ["http://localhost:5173", "http://127.0.0.1:5173"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
