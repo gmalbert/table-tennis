@@ -1,0 +1,7 @@
+# Reverse proxy with automatic HTTPS (Let's Encrypt).
+# deploy/oracle-setup.sh rewrites this file with your real API domain.
+# Point a DNS-only A record (no Cloudflare proxy) at the VM first.
+api.example.com {
+    reverse_proxy 127.0.0.1:8000
+    header -Server
+}

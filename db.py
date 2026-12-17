@@ -7,6 +7,7 @@ is a singleton (check_same_thread=False is safe for read-only queries).
 
 from __future__ import annotations
 
+import os
 import sqlite3
 import time
 from datetime import date
@@ -215,8 +216,17 @@ def ensure_db() -> None:
 
 @st.cache_resource
 def get_conn() -> sqlite3.Connection:
-    conn = sqlite3.connect(str(DB_PATH), check_same_thread=False)
-    conn.execute("PRAGMA journal_mode=WAL")
+    if os.environ.get("PONG_MANAGED_DB") == "1":
+        # The hosted API reads published snapshots. The refresh service swaps
+        # the file atomically and restarts the API to reopen its connection.
+        conn = sqlite3.connect(
+            f"{DB_PATH.resolve().as_uri()}?mode=ro&immutable=1",
+            uri=True,
+            check_same_thread=False,
+        )
+    else:
+        conn = sqlite3.connect(str(DB_PATH), check_same_thread=False)
+        conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA cache_size=-64000")   # 64 MB page cache
     return conn
 

@@ -1,0 +1,12 @@
+[Unit]
+Description=Nightly data refresh for the Pong Odds API host (git pull + tt.db release)
+
+[Service]
+Type=oneshot
+User=pong
+WorkingDirectory=/opt/table-tennis
+Environment=PONG_MANAGED_DB=1
+ExecStart=/opt/table-tennis/.venv/bin/python deploy/refresh.py
+ExecStartPost=+/usr/bin/systemctl try-restart pong-api.service
+TimeoutStartSec=125min
+NoNewPrivileges=true
