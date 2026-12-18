@@ -1,40 +1,40 @@
 {
-  "generated_at": "2026-12-17T11:54:51+00:00",
+  "generated_at": "2026-12-18T11:37:14+00:00",
   "window_days": 180,
   "summary": {
-    "matches": 43218,
-    "accuracy": 0.5378083206071544,
-    "brier": 0.24804828147070263,
-    "log_loss": 0.6891983707281918,
-    "coverage": 0.2613031607200703,
-    "ece": 0.01303473405055242,
+    "matches": 43781,
+    "accuracy": 0.5372878645987985,
+    "brier": 0.24818540024095928,
+    "log_loss": 0.6894861634783117,
+    "coverage": 0.2636075009707407,
+    "ece": 0.013181717329929682,
     "method": "event-time replay; 365-day warm-up; forecast before settlement",
-    "evaluation_start": "2026-06-20",
+    "evaluation_start": "2026-06-21",
     "quarantined_rows_excluded": 0
   },
   "buckets": [
     {
       "bucket": "High",
-      "matches": 3518,
-      "accuracy": 0.6540648096,
-      "brier": 0.2256302677,
-      "log_loss": 0.6430433278,
-      "coverage": 0.8976691302
+      "matches": 3569,
+      "accuracy": 0.6525637433,
+      "brier": 0.2262836637,
+      "log_loss": 0.6444817653,
+      "coverage": 0.8988512188
     },
     {
       "bucket": "Medium",
-      "matches": 13517,
-      "accuracy": 0.5493822594,
-      "brier": 0.2502999361,
-      "log_loss": 0.6939480086,
-      "coverage": 0.6018347266
+      "matches": 13731,
+      "accuracy": 0.5481756609,
+      "brier": 0.2505478666,
+      "log_loss": 0.6944525809,
+      "coverage": 0.6068749545
     },
     {
       "bucket": "Low",
-      "matches": 26183,
-      "accuracy": 0.5162128098,
-      "brier": 0.2498979914,
-      "log_loss": 0.6929478489,
+      "matches": 26481,
+      "accuracy": 0.5161058872,
+      "brier": 0.2499122335,
+      "log_loss": 0.6929764705,
       "coverage": 0.0
     }
   ]
