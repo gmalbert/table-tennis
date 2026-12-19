@@ -1,46 +1,9 @@
 {
   "meta": {
     "sport": "TableTennis",
-    "generated_at": "2026-12-18T11:02:26.785697+00:00",
+    "generated_at": "2026-12-19T10:33:40.618012+00:00",
     "model_version": "1.0.0",
     "season": "2026"
   },
-  "bets": [
-    {
-      "game_date": "2026-12-18",
-      "game": "Konrad Staszczyk vs Jakub Kosowski",
-      "game_time": "11:25",
-      "bet_type": "moneyline",
-      "pick": "Jakub Kosowski",
-      "confidence": 0.66,
-      "edge": -0.16,
-      "odds": "-450",
-      "tier": "Standard",
-      "notes": "TT Elite Series \u00b7 paper-only \u00b7 \u2014"
-    },
-    {
-      "game_date": "2026-12-18",
-      "game": "Konrad Staszczyk vs Jan Zandecki",
-      "game_time": "13:30",
-      "bet_type": "moneyline",
-      "pick": "Jan Zandecki",
-      "confidence": 0.69,
-      "edge": -0.148,
-      "odds": "-500",
-      "tier": "Standard",
-      "notes": "TT Elite Series \u00b7 paper-only \u00b7 \u2014"
-    },
-    {
-      "game_date": "2026-12-18",
-      "game": "Konrad Staszczyk vs Krystian Kolodziej",
-      "game_time": "14:45",
-      "bet_type": "moneyline",
-      "pick": "Krystian Kolodziej",
-      "confidence": 0.69,
-      "edge": -0.044,
-      "odds": "-275",
-      "tier": "Standard",
-      "notes": "TT Elite Series \u00b7 paper-only \u00b7 \u2014"
-    }
-  ]
+  "bets": []
 }
