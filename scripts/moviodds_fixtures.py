@@ -23,7 +23,7 @@ from pathlib import Path
 import sqlite3
 import sys
 import unicodedata
-from typing import Iterable
+from typing import Callable, Iterable
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -31,7 +31,8 @@ if str(ROOT) not in sys.path:
 
 import requests
 
-from scripts.odds_sync import MOVIODDS_LEAGUES, _fixture_time, _moviodds_board
+from models.frontier_model import canonical_event_key
+from scripts.odds_sync import MOVIODDS_LEAGUES, _fixture_time, _moviodds_board, normalize_moviodds
 
 DB_PATH = ROOT / "processed" / "tt.db"
 
@@ -176,22 +177,43 @@ def fixture_rows(
     return rows
 
 
+def quote_rows(board: list[dict], fixtures: list[dict], now: datetime) -> list[dict]:
+    """Join this very board to its fixtures using the existing pregame archive contract."""
+    archive_fixtures = [
+        {
+            "Event Key": canonical_event_key(row["time"], row["home_player"], row["away_player"], row["tournament"]),
+            "Date": row["_date"],
+            "Time": row["time"][11:16],
+            "Tournament": row["tournament"],
+            "Home": row["home_player"],
+            "Away": row["away_player"],
+        }
+        for row in fixtures
+    ]
+    rows, _ = normalize_moviodds(board, archive_fixtures, now.isoformat())
+    return rows
+
+
 def fetch_rows(
     api_key: str,
     days_ahead: int = 7,
     db_path: str | os.PathLike[str] = DB_PATH,
     now: datetime | None = None,
+    *,
+    on_board: Callable[[list[dict], list[dict], datetime], None] | None = None,
 ) -> tuple[list[dict], Counter[str]]:
-    """Fetch the live board and return (fixture rows, slug-resolution stats)."""
-    now = now or datetime.now(timezone.utc)
+    """Fetch one live board; optionally consume its quotes along with its fixture rows."""
     with requests.Session() as session:
         board = _moviodds_board(session, api_key)
+    observed = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     conn = sqlite3.connect(str(db_path))
     try:
         resolver = NameResolver.from_db(conn)
-        rows = fixture_rows(board, resolver, now.astimezone(timezone.utc), days_ahead)
+        rows = fixture_rows(board, resolver, observed, days_ahead)
     finally:
         conn.close()
+    if on_board is not None:
+        on_board(board, rows, observed)
     return rows, resolver.stats
 
 

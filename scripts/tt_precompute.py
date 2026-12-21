@@ -51,7 +51,7 @@ from models.frontier_model import (
     source_reliability,
     tournament_context,
 )
-from models.audit_store import append_predictions
+from models.audit_store import append_odds, append_predictions
 
 _FINISHED_CODES = {100, 70}   # SofaScore: 100=Ended, 70=Cancelled
 
@@ -271,7 +271,8 @@ def enrich(rows: list[dict]) -> list[dict]:
                         "current_decimal": entry["last"][1],
                         "current_at": entry["last_at"],
                     }
-    except Exception:
+    except (OSError, sqlite3.Error) as exc:
+        print(f"  Odds archive unavailable: {exc}", file=sys.stderr)
         odds_by_event = {}
 
     conn = sqlite3.connect(str(DB_PATH), check_same_thread=False)
@@ -595,6 +596,7 @@ def enrich(rows: list[dict]) -> list[dict]:
             "_entry_decimal_odds": None if interval["abstain"] else entry_decimal,
             "_entry_implied_probability": None if interval["abstain"] else market_probability,
             "_entry_bookmaker": price.get("bookmaker"),
+            "_entry_price_observed_at": price.get("current_at"),
             "AI Preview":     (
                 f"{fav} is the model favorite at {fav_prob * 100:.0f}% in {context['label']} context; "
                 f"coverage is {coverage_tier.lower()} and the leading score proxy is {best_score}."
@@ -649,13 +651,23 @@ def main() -> None:
         # SofaScore (the only source covering Setka Cup & friends) is blocked,
         # so the MoviOdds board doubles as a fixture source for those leagues.
         try:
-            from moviodds_fixtures import fetch_rows, load_api_key
+            from moviodds_fixtures import fetch_rows, load_api_key, quote_rows
 
             api_key = load_api_key()
             if not api_key:
                 print("  MoviOdds board: MOVIODDS_API_KEY not configured — skipping")
             else:
-                moviodds_rows, stats = fetch_rows(api_key, days_ahead=max(0, int(args.days_ahead)))
+                def archive_same_board(board, rows, observed):
+                    try:
+                        quotes = quote_rows(board, rows, observed)
+                        count = append_odds(quotes) if quotes else 0
+                        print(f"  MoviOdds board: archived {count} of {len(quotes)} same-board quotes")
+                    except (OSError, sqlite3.Error, ValueError) as exc:
+                        print(f"  MoviOdds quotes unavailable: {exc}", file=sys.stderr)
+
+                moviodds_rows, stats = fetch_rows(
+                    api_key, days_ahead=max(0, int(args.days_ahead)), on_board=archive_same_board,
+                )
                 existing = {
                     (
                         _norm_name(r.get("tournament", "")),

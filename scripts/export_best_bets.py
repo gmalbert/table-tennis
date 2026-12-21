@@ -8,21 +8,14 @@ from __future__ import annotations
 
 import json
 import math
-from datetime import datetime, date, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ENRICHED_PATH = ROOT / "processed" / "upcoming_enriched.json"
 OUT_PATH = ROOT / "data_files" / "best_bets_today.json"
 
-# Map confidence label → tier
-TIER_MAP = {
-    "High":   "Strong",
-    "Medium": "Good",
-    "Low":    "Standard",
-}
-
-# Minimum confidence labels to include (Standard picks are hidden in the dashboard)
+# Existing research eligibility thresholds.
 INCLUDE_CONF = {"High"}   # Medium produces too many low-edge picks; can re-enable later
 MIN_WIN_PCT = 0.65        # Only export picks where the model has ≥ 65% win probability
 
@@ -64,103 +57,85 @@ def _parse_edge(val: str | float | None) -> float | None:
     return parsed / 100.0 if is_percent or abs(parsed) > 1.0 else parsed
 
 
-def main() -> None:
-    records: list[dict] = []
-    if not ENRICHED_PATH.exists():
-        print(f"[tt export] {ENRICHED_PATH} not found — writing empty output")
-        bets: list[dict] = []
+def _time(value: object) -> datetime | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed.astimezone(timezone.utc) if parsed.tzinfo else None
+
+
+def export(path: Path, now: datetime) -> dict:
+    fixtures: list[dict] = []
+    window_count = eligible_count = 0
+    research = []
+    status, notes = "no_picks", "No scheduled table tennis fixtures in the export window"
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        fixtures = raw.get("fixtures", raw.get("bets")) if isinstance(raw, dict) else raw
+        if not isinstance(fixtures, list) or not all(isinstance(row, dict) for row in fixtures):
+            raise ValueError("fixture list is missing or malformed")
+    except FileNotFoundError:
+        status, notes = "pipeline_pending", "Enriched table tennis fixture feed not found"
+    except (OSError, ValueError):
+        fixtures = []
+        status, notes = "pipeline_failed", "Could not read enriched table tennis fixture feed"
     else:
-        with open(ENRICHED_PATH, encoding="utf-8") as f:
-            raw = json.load(f)
-
-        # File may be {"generated_at": ..., "fixtures": [...]} or a plain list
-        if isinstance(raw, dict):
-            records = raw.get("fixtures", raw.get("bets", []))
-        else:
-            records = raw
-
-        today = date.today()
-        cutoff = today + timedelta(days=LOOKAHEAD_DAYS)
-        bets = []
-
-        for rec in records:
-            raw_date = rec.get("_date") or rec.get("Date", "")
-            try:
-                match_date = date.fromisoformat(str(raw_date)[:10])
-            except ValueError:
+        for rec in fixtures:
+            raw_date = str(rec.get("_date") or rec.get("Date") or "")[:10]
+            start = _time(f"{raw_date}T{rec.get('Time') or ''}+00:00")
+            if start is None or not now < start or start.date() > now.date() + timedelta(days=LOOKAHEAD_DAYS):
                 continue
-
-            if not (today <= match_date <= cutoff):
-                continue
-
-            conf_label = rec.get("_conf_label", "")
-            if conf_label not in INCLUDE_CONF:
-                continue
-
-            favourite = rec.get("Favourite", "")
-            if not favourite:
-                continue
-
+            window_count += 1
             win_pct = _parse_win_pct(rec.get("Win %"))
-            if win_pct is None or win_pct < MIN_WIN_PCT:
+            if (rec.get("Abstain") is not False or rec.get("_conf_label") not in INCLUDE_CONF
+                    or not rec.get("Favourite") or win_pct is None or win_pct < MIN_WIN_PCT):
                 continue
-            # A betting edge requires an archived price; never substitute a
-            # generic break-even assumption for a missing market snapshot.
-            edge_value = _parse_edge(rec.get("Model Edge"))
-            odds_value = str(rec.get("DraftKings Odds", "")).strip()
-            if edge_value is None or odds_value in {"", "—"}:
+            eligible_count += 1
+            observed = _time(rec.get("_entry_price_observed_at"))
+            raw_decimal = rec.get("_entry_decimal_odds")
+            has_decimal = (
+                isinstance(raw_decimal, (int, float)) and not isinstance(raw_decimal, bool)
+                and math.isfinite(raw_decimal) and raw_decimal > 1
+            )
+            edge = _parse_edge(rec.get("Model Edge"))
+            if (not observed or not now - timedelta(hours=24) <= observed <= now
+                    or edge is None or not has_decimal or not rec.get("_entry_bookmaker")):
                 continue
-            edge = round(edge_value, 4)
-            if edge >= 0.06:
-                tier = "Elite"
-            elif edge >= 0.03:
-                tier = "Strong"
-            elif edge >= 0.01:
-                tier = "Good"
-            else:
-                tier = "Standard"
-
-            home = rec.get("Home", "")
-            away = rec.get("Away", "")
-            game_str = f"{home} vs {away}" if home and away else favourite
-            tournament = rec.get("Tournament", "")
-            game_time = rec.get("Time", "")
-
-            bets.append({
-                "game_date":  match_date.isoformat(),
-                "game":       game_str,
-                "game_time":  game_time,
-                "bet_type":   "moneyline",
-                "pick":       favourite,
-                "confidence": round(win_pct, 4),
-                "edge":       edge,
-                "odds":       odds_value,
-                "tier":       tier,
-                "notes":      f"{tournament} · paper-only · {rec.get('Value Alert', '')}",
+            research.append({
+                "event_id": rec.get("Event Key"),
+                "scheduled_start": start.isoformat(),
+                "reason": "table_tennis_paper_only",
             })
-
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
+        if research:
+            status = "release_hold"
+            notes = f"{len(research)} table tennis forecasts with archived prices; research only"
+        elif eligible_count:
+            status = "pipeline_pending"
+            notes = f"{eligible_count} model-eligible table tennis fixtures, no verified recent prices"
+        elif window_count:
+            notes = f"{window_count} upcoming table tennis fixtures; none cleared model eligibility"
+    return {
         "meta": {
-            "sport":         "TableTennis",
-            "generated_at":  datetime.now(timezone.utc).isoformat(),
-            "model_version": "1.0.0",
-            "season":        str(datetime.now(timezone.utc).year),
+            "sport": "TableTennis", "generated_at": now.isoformat(), "model_version": "1.0.0",
+            "season": str(now.year), "status": status, "notes": notes,
+            "fixture_count": window_count, "model_eligible_count": eligible_count,
+            "research_forecast_count": len(research),
         },
-        "bets": bets,
+        "bets": [],
+        "research_forecasts": research,
     }
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
-    print(f"[tt export] Wrote {len(bets)} bets → {OUT_PATH}")
-    if records and not bets:
-        # An empty pick list while fixtures exist means a silent pipeline break
-        # (missing prices, stale odds columns, or confidence/edge filters), so
-        # surface it in CI instead of committing an empty file without comment.
-        print(
-            "::warning title=Sports Picks Grid export::"
-            f"0 picks exported from {len(records)} fixtures — check confidence labels, "
-            "odds columns, and edge thresholds before trusting the grid"
-        )
+
+
+def main() -> None:
+    payload = export(ENRICHED_PATH, datetime.now(timezone.utc))
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    temporary = OUT_PATH.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(OUT_PATH)
+    print(f"[tt export] {payload['meta']['status']}: {payload['meta']['notes']}")
 
 
 if __name__ == "__main__":
