@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-20",
+  "match_count": 6,
+  "matches": [
+    {
+      "match_id": "GWFGvPgA",
+      "tournament": "TEAMS - MEN: Champions League (Europe) - Play Offs",
+      "home_player": "Orlicz",
+      "away_player": "Bialystok",
+      "score_home": "2",
+      "score_away": "3",
+      "time": "2026-12-20 11:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "orlicz",
+      "away_slug": "bialystok",
+      "sets": []
+    },
+    {
+      "match_id": "K2ZST7uh",
+      "tournament": "TEAMS - MEN: Champions League (Europe) - Play Offs",
+      "home_player": "Saarbrucken",
+      "away_player": "Lille",
+      "score_home": "3",
+      "score_away": "0",
+      "time": "2026-12-20 12:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "saarbrucken",
+      "away_slug": "lille",
+      "sets": []
+    },
+    {
+      "match_id": "0tNQI2ll",
+      "tournament": "TEAMS - MEN: Champions League (Europe) - Play Offs",
+      "home_player": "Dzialdowo",
+      "away_player": "El Nino Prague",
+      "score_home": "1",
+      "score_away": "3",
+      "time": "2026-12-20 16:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "dzialdowo",
+      "away_slug": "el-nino-prague",
+      "sets": []
+    },
+    {
+      "match_id": "42351AcD",
+      "tournament": "TEAMS - MEN: Champions League (Europe) - Play Offs",
+      "home_player": "Dzialdowo",
+      "away_player": "El Nino Prague",
+      "score_home": "0",
+      "score_away": "2",
+      "time": "2026-12-20 19:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "dzialdowo",
+      "away_slug": "el-nino-prague",
+      "sets": []
+    },
+    {
+      "match_id": "QDetjhFE",
+      "tournament": "TEAMS - WOMEN: Champions League (Europe)",
+      "home_player": "Etival W",
+      "away_player": "Metz W",
+      "score_home": "10",
+      "score_away": "5",
+      "time": "2026-12-20 15:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "etival",
+      "away_slug": "metz",
+      "sets": []
+    },
+    {
+      "match_id": "YwallWqR",
+      "tournament": "TEAMS - WOMEN: Champions League (Europe)",
+      "home_player": "Hodonin W",
+      "away_player": "Saint-Quentin W",
+      "score_home": "2",
+      "score_away": "13",
+      "time": "2026-12-20 15:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "hodonin",
+      "away_slug": "saint-quentin",
+      "sets": []
+    }
+  ]
+}

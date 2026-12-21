@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-19",
+  "match_count": 4,
+  "matches": [
+    {
+      "match_id": "KS4fXtnp",
+      "tournament": "TEAMS - MEN: Champions League (Europe) - Play Offs",
+      "home_player": "Priego",
+      "away_player": "Sokah Hoboken",
+      "score_home": "3",
+      "score_away": "2",
+      "time": "2026-12-19 18:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "priego",
+      "away_slug": "sokah-hoboken",
+      "sets": []
+    },
+    {
+      "match_id": "bgYYDt56",
+      "tournament": "TEAMS - MEN: Champions League (Europe) - Play Offs",
+      "home_player": "Priego",
+      "away_player": "Sokah Hoboken",
+      "score_home": "2",
+      "score_away": "0",
+      "time": "2026-12-19 21:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "priego",
+      "away_slug": "sokah-hoboken",
+      "sets": [
+        {
+          "home": "12",
+          "away": "10"
+        },
+        {
+          "home": "11",
+          "away": "5"
+        }
+      ]
+    },
+    {
+      "match_id": "tCjmUAhe",
+      "tournament": "TEAMS - WOMEN: Champions League (Europe)",
+      "home_player": "Tarnobrzeg W",
+      "away_player": "Berlin W",
+      "score_home": "10",
+      "score_away": "5",
+      "time": "2026-12-19 17:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "tarnobrzeg",
+      "away_slug": "berlin",
+      "sets": []
+    },
+    {
+      "match_id": "YJ8fSlN7",
+      "tournament": "TEAMS - WOMEN: Champions League (Europe)",
+      "home_player": "Cartagena W",
+      "away_player": "Linz AG Froschberg W",
+      "score_home": "8",
+      "score_away": "7",
+      "time": "2026-12-19 18:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "cartagena",
+      "away_slug": "linz-ag-froschberg",
+      "sets": []
+    }
+  ]
+}

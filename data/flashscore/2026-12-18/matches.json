@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-18",
+  "match_count": 5,
+  "matches": [
+    {
+      "match_id": "MFsnwXZ2",
+      "tournament": "TEAMS - MEN: Champions League (Europe) - Play Offs",
+      "home_player": "Grodzisk",
+      "away_player": "Nulvi",
+      "score_home": "3",
+      "score_away": "0",
+      "time": "2026-12-18 17:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "grodzisk",
+      "away_slug": "nulvi",
+      "sets": []
+    },
+    {
+      "match_id": "vXVrQPvH",
+      "tournament": "TEAMS - MEN: Champions League (Europe) - Play Offs",
+      "home_player": "Dusseldorf",
+      "away_player": "Cergy",
+      "score_home": "2",
+      "score_away": "0",
+      "time": "2026-12-18 18:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "dusseldorf",
+      "away_slug": "cergy",
+      "sets": []
+    },
+    {
+      "match_id": "tKOtFKmD",
+      "tournament": "TEAMS - MEN: Champions League (Europe) - Play Offs",
+      "home_player": "Hennebont",
+      "away_player": "Havlickuv Brod",
+      "score_home": "3",
+      "score_away": "0",
+      "time": "2026-12-18 18:00:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "hennebont",
+      "away_slug": "havlickuv-brod",
+      "sets": []
+    },
+    {
+      "match_id": "rTKMIsXj",
+      "tournament": "TEAMS - MEN: Champions League (Europe) - Play Offs",
+      "home_player": "Nimes/Montpellier",
+      "away_player": "Roskilde",
+      "score_home": "3",
+      "score_away": "1",
+      "time": "2026-12-18 18:30:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "nimes-montpellier",
+      "away_slug": "roskilde",
+      "sets": []
+    },
+    {
+      "match_id": "noXyPybL",
+      "tournament": "TEAMS - MEN: Champions League (Europe) - Play Offs",
+      "home_player": "Nimes/Montpellier",
+      "away_player": "Roskilde",
+      "score_home": "2",
+      "score_away": "1",
+      "time": "2026-12-18 21:30:00",
+      "home_ranking": "",
+      "away_ranking": "",
+      "home_slug": "nimes-montpellier",
+      "away_slug": "roskilde",
+      "sets": []
+    }
+  ]
+}
