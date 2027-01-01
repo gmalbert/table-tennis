@@ -1,350 +1,50 @@
 {
   "meta": {
     "sport": "TableTennis",
-    "generated_at": "2026-12-31T12:58:02.687303+00:00",
+    "generated_at": "2027-01-01T13:28:02.569062+00:00",
     "model_version": "1.0.0",
-    "season": "2026",
+    "season": "2027",
     "status": "release_hold",
-    "notes": "70 table tennis forecasts with archived prices; research only",
-    "fixture_count": 557,
-    "model_eligible_count": 70,
-    "research_forecast_count": 70
+    "notes": "69 table tennis forecasts with archived prices; research only",
+    "fixture_count": 589,
+    "model_eligible_count": 69,
+    "research_forecast_count": 69
   },
   "bets": [],
   "research_forecasts": [
     {
-      "event_id": "evt_102c78d5aea96cbe87ac4ca5",
-      "scheduled_start": "2026-12-31T13:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_f8a028961167bf4a7b9dff6b",
-      "scheduled_start": "2026-12-31T13:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_f2face4d8f9b6a2b1426de00",
-      "scheduled_start": "2026-12-31T13:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_6533c890a3f7722d74a42037",
-      "scheduled_start": "2026-12-31T13:05:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_03c0705ad30a9d3375d86c8a",
-      "scheduled_start": "2026-12-31T13:10:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_f46cfb41862d19fcbcea9bf4",
-      "scheduled_start": "2026-12-31T13:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_ce95d0575d48661b8244173c",
-      "scheduled_start": "2026-12-31T13:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_a701804706e5b6eef4d987b6",
-      "scheduled_start": "2026-12-31T13:55:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_7e81a9031315922b67f17bd0",
-      "scheduled_start": "2026-12-31T14:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_dc28bbdcb8e84c71c1d0e8ff",
-      "scheduled_start": "2026-12-31T14:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_4392032ebdf4bb4631d40e78",
-      "scheduled_start": "2026-12-31T14:25:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_35a0f41e1b2e3d904c709678",
-      "scheduled_start": "2026-12-31T14:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_41550750681e97dc0f5d0531",
-      "scheduled_start": "2026-12-31T14:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_2525e67d30df41a6fbb1eeff",
-      "scheduled_start": "2026-12-31T14:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_20f8958a4d781b5685a7b047",
-      "scheduled_start": "2026-12-31T14:45:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_cd813db18b56c582b0237d1b",
-      "scheduled_start": "2026-12-31T15:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_cb8eab71a7c03b45af550f18",
-      "scheduled_start": "2026-12-31T15:10:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_0f34c436161c591b0db63286",
-      "scheduled_start": "2026-12-31T15:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_a7b04e8f0b6a265ea0a8b77e",
-      "scheduled_start": "2026-12-31T15:35:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_b4b4ed72e31ff32941504b58",
-      "scheduled_start": "2026-12-31T16:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_41ceee768515813f43fd4ea8",
-      "scheduled_start": "2026-12-31T16:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_ca0bfb1bd38a4b5932947d17",
-      "scheduled_start": "2026-12-31T16:25:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_d8a072e793a7a7f2cf4d6f18",
-      "scheduled_start": "2026-12-31T16:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_ce98ba88aba913e97b64d799",
-      "scheduled_start": "2026-12-31T16:40:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_6f5dd6b20bb55cbbf25cc428",
-      "scheduled_start": "2026-12-31T17:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_c73a4e0a6fb40fb902d32449",
-      "scheduled_start": "2026-12-31T17:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_9f36cae1c980303133dc438c",
-      "scheduled_start": "2026-12-31T17:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_65b4f1c6b006aa6753167789",
-      "scheduled_start": "2026-12-31T17:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_46be7ae6ac6711c9ca143ad3",
-      "scheduled_start": "2026-12-31T17:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_3911b2aa65532d9bdf87c47d",
-      "scheduled_start": "2026-12-31T17:35:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_f332631476b7470f0e251e1c",
-      "scheduled_start": "2026-12-31T18:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_e3cde9e8ae592fc5acccba57",
-      "scheduled_start": "2026-12-31T18:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_f204e85e7bc6f387fcd4fff5",
-      "scheduled_start": "2026-12-31T18:25:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_d216321a756a2ab3c4af4bb0",
-      "scheduled_start": "2026-12-31T18:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_f2ae86a484bf718b133f7776",
-      "scheduled_start": "2026-12-31T19:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_d6ebe8ba75ed54b004ec508b",
-      "scheduled_start": "2026-12-31T19:50:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_b2156accee5810d95700c990",
-      "scheduled_start": "2026-12-31T19:55:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_e2e8b5a8a14de2453fb00d30",
-      "scheduled_start": "2026-12-31T20:25:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_9098671d5d4a06157e7dc9a1",
-      "scheduled_start": "2026-12-31T20:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_2ae41cb738cf533c2fe108a0",
-      "scheduled_start": "2026-12-31T21:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_325bc4ca1942251e956aa4dc",
-      "scheduled_start": "2026-12-31T22:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_bc4558710305c8fa3c22f478",
-      "scheduled_start": "2026-12-31T22:25:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_d8c116ec38b3e27b4ac9050f",
-      "scheduled_start": "2026-12-31T23:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_5bd0c7c1f1c502ec3407093f",
-      "scheduled_start": "2027-01-01T00:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_af3aae28f93caec3c07b6680",
-      "scheduled_start": "2027-01-01T00:35:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_15faff2331ffef017f57aef1",
-      "scheduled_start": "2027-01-01T00:45:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_a7059f9e0456fed6d6f7d46a",
-      "scheduled_start": "2027-01-01T02:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_8b57eafacc8b790f3f2f2161",
-      "scheduled_start": "2027-01-01T03:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_c022770cfb840e25db27f442",
-      "scheduled_start": "2027-01-01T04:25:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_6ac20813f09998707319d727",
-      "scheduled_start": "2027-01-01T04:35:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_ff9321723d6b56881ca453a7",
-      "scheduled_start": "2027-01-01T04:50:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_80606a80f6097984e6bcc489",
-      "scheduled_start": "2027-01-01T05:55:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_4c82ee87ba1040a0b7c3dbb0",
-      "scheduled_start": "2027-01-01T06:40:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_2fdf377700c661464700241f",
-      "scheduled_start": "2027-01-01T07:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_0dbb13351c06124f8068b5cc",
-      "scheduled_start": "2027-01-01T07:05:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_9d67e535b95c7ad01d0bd213",
-      "scheduled_start": "2027-01-01T07:05:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_29d072e698f15f23032d98f8",
-      "scheduled_start": "2027-01-01T08:20:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_90b2b2680c3e584b6732dd06",
-      "scheduled_start": "2027-01-01T08:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_f1aa2f3614e1a764b4616cec",
-      "scheduled_start": "2027-01-01T09:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_a4d147fe0ac28b2629d686ad",
-      "scheduled_start": "2027-01-01T09:05:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_32d9ca6af9e1443c46b273f1",
-      "scheduled_start": "2027-01-01T09:30:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_d7418608debc7b55305eb6e3",
-      "scheduled_start": "2027-01-01T10:20:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_5bba8cba9e7dcc4ba5f891a8",
-      "scheduled_start": "2027-01-01T10:40:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_0975b3b59a67997a7614319d",
-      "scheduled_start": "2027-01-01T11:00:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_c63464ad8f0d09bef4a05165",
-      "scheduled_start": "2027-01-01T12:15:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
-      "event_id": "evt_7f7e4de2a99af66e5811c7b9",
-      "scheduled_start": "2027-01-01T12:50:00+00:00",
-      "reason": "table_tennis_paper_only"
-    },
-    {
       "event_id": "evt_08f8a19f9f3e235a045b5423",
       "scheduled_start": "2027-01-01T13:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_a5f91ccbf3bdc5ca01a66ef6",
+      "scheduled_start": "2027-01-01T13:50:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_2e5865c413cb0183066a5420",
+      "scheduled_start": "2027-01-01T14:00:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_a15a4521ff87cba2e78d9f14",
+      "scheduled_start": "2027-01-01T14:05:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_da4d82dff803955f3827becc",
+      "scheduled_start": "2027-01-01T14:25:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_04e60352c1df24ff39ea769c",
+      "scheduled_start": "2027-01-01T14:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_f5ae52939ac33445905d1f94",
+      "scheduled_start": "2027-01-01T14:35:00+00:00",
       "reason": "table_tennis_paper_only"
     },
     {
@@ -353,13 +53,308 @@
       "reason": "table_tennis_paper_only"
     },
     {
+      "event_id": "evt_352b42e52cb618706b8fa3f8",
+      "scheduled_start": "2027-01-01T15:00:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_ba745b8b3bed6c2ec112b5ad",
+      "scheduled_start": "2027-01-01T15:25:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_9c69a60f3690531738ac44b2",
+      "scheduled_start": "2027-01-01T15:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_0a00da5d579b18d607a6be4f",
+      "scheduled_start": "2027-01-01T15:35:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
       "event_id": "evt_55c17b8788e8cb1390b7ce0c",
       "scheduled_start": "2027-01-01T15:40:00+00:00",
       "reason": "table_tennis_paper_only"
     },
     {
+      "event_id": "evt_8ef9f6024fcc7b50549a3492",
+      "scheduled_start": "2027-01-01T15:55:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_29f60e61e3d75cad5c557c34",
+      "scheduled_start": "2027-01-01T16:00:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_d1941ad688ab11c0242653c7",
+      "scheduled_start": "2027-01-01T16:00:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_7dc50afdb64be40b50c1dfa7",
+      "scheduled_start": "2027-01-01T16:00:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_e9f8b0e75081879ee4866aa2",
+      "scheduled_start": "2027-01-01T16:05:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_5861e75cfd47400fa5723b7b",
+      "scheduled_start": "2027-01-01T16:25:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_ca56c65d62e534c3e9dfb1d4",
+      "scheduled_start": "2027-01-01T16:25:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_37767304dec948812197a042",
+      "scheduled_start": "2027-01-01T16:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_dc78add1052af7379d8c4816",
+      "scheduled_start": "2027-01-01T17:00:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_0be7c9fce7852c18c0125d39",
+      "scheduled_start": "2027-01-01T17:05:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_e16286c110ad5d8ccc13054e",
+      "scheduled_start": "2027-01-01T17:15:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_2539499d34ad0a88bc74f767",
+      "scheduled_start": "2027-01-01T17:25:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_6bdf6864906c0e032a78f584",
+      "scheduled_start": "2027-01-01T17:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_8d3db421f5bb0c6016f17200",
+      "scheduled_start": "2027-01-01T17:35:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_35b36b5d03849f4a2f8ca0e3",
+      "scheduled_start": "2027-01-01T17:50:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_23569bd5df92c13ceaf27e7e",
+      "scheduled_start": "2027-01-01T18:20:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_4250537a719ed0035b6e074b",
+      "scheduled_start": "2027-01-01T18:20:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_d3198a90705c5ddcae40ecb5",
+      "scheduled_start": "2027-01-01T18:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_8a42ee0083b5ba2622a25cbb",
+      "scheduled_start": "2027-01-01T18:55:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_9f6205467d998bc48e3c25a4",
+      "scheduled_start": "2027-01-01T19:05:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_c7df6de6f0ac786bdb6652e5",
+      "scheduled_start": "2027-01-01T19:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_8fb95ca92f311efd8022400c",
+      "scheduled_start": "2027-01-01T19:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_b29d812ec9e9cc3544c3613a",
+      "scheduled_start": "2027-01-01T20:00:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_83f1a8f552ab0ddd12b9279b",
+      "scheduled_start": "2027-01-01T20:25:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
       "event_id": "evt_d242a645dfbfc4e4c6649c73",
       "scheduled_start": "2027-01-01T20:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_67b3a13a277fe84a53b56f35",
+      "scheduled_start": "2027-01-01T20:40:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_60585629134254e8847ba0e8",
+      "scheduled_start": "2027-01-01T21:25:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_dc1120349531eb5efe9ea873",
+      "scheduled_start": "2027-01-01T22:00:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_189e1022e5c04082d4cfd1bf",
+      "scheduled_start": "2027-01-01T22:20:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_db543de78b13d4b33a6f0edf",
+      "scheduled_start": "2027-01-01T22:55:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_ad02c83b220502902232aff0",
+      "scheduled_start": "2027-01-01T23:10:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_8aa68acb58a9766d64ff92b9",
+      "scheduled_start": "2027-01-01T23:55:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_411cd709293d64dbd94b8cfc",
+      "scheduled_start": "2027-01-02T00:20:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_ed3db9d3c92119ef77cf6bc1",
+      "scheduled_start": "2027-01-02T01:35:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_9416513c17c18d24ea3717b1",
+      "scheduled_start": "2027-01-02T01:55:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_7de33279296d96abc40bd536",
+      "scheduled_start": "2027-01-02T02:45:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_76e55a5fd3227f784e414ec9",
+      "scheduled_start": "2027-01-02T03:55:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_c297a1e636f57e77a9700d96",
+      "scheduled_start": "2027-01-02T05:05:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_31175034a85ffbf6408e4d31",
+      "scheduled_start": "2027-01-02T05:25:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_31e7d6b1f27b589525bf4f46",
+      "scheduled_start": "2027-01-02T07:00:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_3f34f6cc412cb15232b50181",
+      "scheduled_start": "2027-01-02T07:05:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_25feedd7a4aad8fa1f9c083f",
+      "scheduled_start": "2027-01-02T08:00:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_ba65875c5b92ba7e71cb7bd4",
+      "scheduled_start": "2027-01-02T09:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_f5e76d47bbb1dc8f0c38accb",
+      "scheduled_start": "2027-01-02T11:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_8b90f0e57fae4d7dd8ba227b",
+      "scheduled_start": "2027-01-02T12:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_1251cfae3b9b32eae1475211",
+      "scheduled_start": "2027-01-02T12:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_6ec34c7d7eefcb55574f6f1c",
+      "scheduled_start": "2027-01-02T13:00:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_b1fe57775b4542cb5a2362d9",
+      "scheduled_start": "2027-01-02T13:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_4eb485c1568ba17b896ee436",
+      "scheduled_start": "2027-01-02T13:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_61ce9fe0860399b33a33048f",
+      "scheduled_start": "2027-01-02T15:00:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_386c179bababc98a41fdcd8f",
+      "scheduled_start": "2027-01-02T15:00:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_65fb2a696d74949579149dc5",
+      "scheduled_start": "2027-01-02T15:00:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_1e8eb0a191d38eb122b67a22",
+      "scheduled_start": "2027-01-02T15:40:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_8ca432664dcb11e7169b3616",
+      "scheduled_start": "2027-01-02T16:30:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_6f506db0ecd34d270c1d89fe",
+      "scheduled_start": "2027-01-02T17:00:00+00:00",
+      "reason": "table_tennis_paper_only"
+    },
+    {
+      "event_id": "evt_9d9a5e069a81fb2fc0375854",
+      "scheduled_start": "2027-01-02T20:30:00+00:00",
       "reason": "table_tennis_paper_only"
     }
   ]
